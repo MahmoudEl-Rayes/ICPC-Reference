@@ -28,9 +28,9 @@ A comprehensive C++ **Team Reference Document (TRD)** and algorithm library for 
 ## Included PDF Notebooks
 
 - **[`Ultimate Version.pdf`](Ultimate%20Version.pdf)** — Complete printable C++ Team Reference Document.
-- **[`matrial (2).pdf`](matrial%20(2).pdf)** — Dedicated **Math, Formulas & Rules Cheat Sheet** (20 pages) packed with high-value identities and theorems for quick lookup during contests.
+- **[`Math_Formulas_Reference.pdf`](Math_Formulas_Reference.pdf)** — Dedicated **Math, Formulas & Rules Cheat Sheet** (20 pages) packed with high-value identities and theorems for quick lookup during contests.
 
-### Highlights from `matrial (2).pdf`
+### Highlights from `Math_Formulas_Reference.pdf`
 
 | Section | Key Rules & Formulas Covered |
 | --- | --- |
@@ -55,5 +55,3 @@ The script [`Build.py`](Build.py) automatically scans all algorithm directories,
 ```bash
 python Build.py
 ```
-
-> **Note:** Update `BASE_DIR` in `Build.py` if you clone the repository to a different path.

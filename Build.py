@@ -3,7 +3,7 @@ import subprocess
 import shutil
 
 # Configuration
-BASE_DIR = r'D:\To ICPC Refrence'
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 TEMP_DIR = 'temp_build'
 TEX_FILE = 'notebook.tex'
 PDF_NAME = 'notebook.pdf'
