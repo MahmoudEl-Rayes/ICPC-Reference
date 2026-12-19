@@ -27,13 +27,19 @@ A comprehensive C++ **Team Reference Document (TRD)** and algorithm library for 
 
 ## Included PDF Notebooks
 
-Pre-compiled PDF versions of the reference are included directly in the repository root:
+- **[`Ultimate Version.pdf`](Ultimate%20Version.pdf)** — Complete printable C++ Team Reference Document.
+- **[`matrial (2).pdf`](matrial%20(2).pdf)** — Dedicated **Math, Formulas & Rules Cheat Sheet** (20 pages) packed with high-value identities and theorems for quick lookup during contests.
 
-- `Ultimate Version.pdf`
-- `3.pdf`
-- `matrial (2).pdf`
-- `دخان من غير كفتة.pdf`
-- `3دخان من غير كفتة.pdf`
+### Highlights from `matrial (2).pdf`
+
+| Section | Key Rules & Formulas Covered |
+| --- | --- |
+| **1. Algebra** | Geometric, Arithmetic, Power Sums ($\sum k$ to $\sum k^4$), AGP, `SumOverMod` & GCD Sum, Fibonacci Identities (Matrix, Cassini, Additive), Lagrange Interpolation & FFT Roots of Unity, Bitwise Identities & XOR Prefix, SegTree Function Composition (Linear, Möbius, Clamping) & Tropical Matrix Power |
+| **2. Geometry** | 2D Polygons, Circles (Sector, Chord, Segment) & Ellipses, Triangle Area (Heron, Shoelace, 3D), Pythagorean Triples, Law of Cosines & Circle-in-Sector, Incircle/Circumcircle Radii, Law of Sines, Stewart, Euler Line, Ceva, Menelaus & Viviani, Regular Polygons, Cyclic & General Quadrilaterals (Ptolemy, Brahmagupta, Bretschneider), Pick's Theorem, Manhattan ↔ Chebyshev Distance, 3D Cross/Scalar Triple Product & Euler's Polyhedron ($V - E + F = 2$), Trig Identities & Complex 2D Rotation |
+| **3. Combinatorics** | Binomial, Euler's $e$ & Multinomial Theorems, Circular Permutations, Stirling (1st & 2nd Kind) & Bell Numbers, Grid Paths & Non-Consecutive Combinations, Binomial Identities & Mod Prime $p$ Congruences, Ballot / Reflection Principle, Hockey-Stick, Vandermonde & Weighted Binomial Sums, Inclusion–Exclusion, Derangements & Partial Derangements, Stars & Bars, Burnside's Lemma, Catalan Numbers & $k$-Fold Catalan Convolution, Tree Counting (Cayley's Formula, Prüfer Codes & Matrix-Tree) |
+| **4. Number Theory** | Divisors & Divisibility Rules (2–12), Euclidean GCD, Euler's Totient ($\phi$) & Fermat's Little Theorem, Extended GCD & Linear Diophantine Equations, Modular Inverse, Lucas' Theorem, Möbius Inversion & Explicit CRT, Generalized Euler, Legendre, Kummer, Wilson & Chicken McNugget Theorems, Harmonic Lemma, Zero-Sum Theorems (Erdős–Ginzburg–Ziv 1D & Kemnitz 2D), Floor Sum (Linear, Simultaneous $f,g,h$, Generalized Polynomial Power Floor Sum) |
+| **5. Game Theory** | Nim, XOR Nim-Sum & Misère Play Nim, Sprague–Grundy Theorem, MEX & Composite Games, Classic Impartial Games (Subtraction, Staircase Nim, Wythoff's Game, Green Hackenbush on Trees / Colon Principle) |
+| **6. Probability** | PMF from CDF, Linearity of Expectation & Tail-Sum Formula, Variance, Geometric Distribution, Coupon Collector & Bayes' Theorem, Binomial, Negative Binomial, Hypergeometric, Order Statistics of $\text{Uniform}(0,1)$ & Law of Total Expectation |
 
 ---
 
