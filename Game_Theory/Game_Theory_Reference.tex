@@ -1,0 +1,661 @@
+% ============================================================================
+% Exhaustive Combinatorial Game Theory Reference (Contest-Ready LaTeX Fragment)
+% Sources merged: Combinatorial Game Theory PDFs 01-09, Ref Extension.pdf (pp. 7-16),
+%                 Game_Theory_Notes_Nim.cpp, Game_Theory_Compound_Games.cpp
+% ============================================================================
+
+{\small\sloppy
+\setlength{\columnsep}{14pt}
+\begin{multicols}{2}
+
+% ----------------------------------------------------------------------------
+\subsubsection*{1. Intro, Core Definitions \& General Strategies}
+% ----------------------------------------------------------------------------
+\begin{itemize}[leftmargin=1.1em, itemsep=1pt, topsep=2pt, parsep=0pt]
+\item \textbf{Game Taxonomy:} Two-player vs many-player; \textbf{Sequential} vs simultaneous (e.g.\ Rock-Paper-Scissors); \textbf{Perfect information} vs imperfect (e.g.\ 52-card deck); \textbf{Finite} vs infinite; \textbf{Discrete} vs continuous; \textbf{Deterministic} vs randomized (e.g.\ Backgammon/dice). 1-player puzzles (Tower of Hanoi, Sudoku) are non-combinatorial.
+\item \textbf{Combinatorial Games of Interest:} 2 players alternating turns, perfect information, finite, no draws, no randomization, winner determined by last move.
+\item \textbf{Impartial vs Partisan:}
+  \begin{itemize}[leftmargin=1em, itemsep=0pt, topsep=0pt]
+  \item \emph{Impartial:} Exact same set of legal moves for both players from every state (Nim, Jenga, Green Hackenbush, Coin Turning). Solved by Nim/Sprague-Grundy.
+  \item \emph{Partisan:} Legal moves depend on whose turn it is (Chess, Checkers, Tic-Tac-Toe, Go, Red-Blue Hackenbush). Sprague-Grundy does \textbf{NOT} apply; use backtracking/DP/minimax or Surreal Numbers.
+  \end{itemize}
+\item \textbf{Play Conventions:} \textbf{Normal Play}: last player to move \textbf{WINS} (stuck player loses). \textbf{Mis\`ere Play}: last player to move \textbf{LOSES} (stuck player wins).
+\item \textbf{Characteristic Property (Normal Play):}
+  \begin{itemize}[leftmargin=1em, itemsep=0pt, topsep=0pt]
+  \item \textbf{Terminal} (no legal moves) $\in P$ (Previous-player wins / Losing).
+  \item \textbf{N-position} (Next-player wins / Winning): $\exists$ legal move $u \to v$ with $v \in P$.
+  \item \textbf{P-position} (Previous-player wins / Losing): $\forall$ legal move $u \to v$, $v \in N$.
+  \end{itemize}
+\item \textbf{Backward Induction / Table DP:} Base cases $\to$ build bottom-up or memoized DFS.
+\item \textbf{Worked Example --- 1-Pile Subtraction $\{1,3,4\}$ (Normal):} Base $n=0..4$, build table:
+  $n=0..11 \Rightarrow \texttt{L W L W W W W L W L W W}$ (period $7$: losing iff $n \equiv 0,2 \pmod 7$).
+  \emph{Mis\`ere $\{1,3,4\}$:} base $0 \to W$, shifts by $+1$ (losing iff $n \equiv 1,3 \pmod 7$).
+  \emph{Take $\{1,2\}$:} losing iff $n \equiv 0 \pmod 3$ (First wins iff $n-1$ or $n-2$ divisible by $3$).
+\item \textbf{General 1-Pile Subtraction $1..M$:} Legal $n \to n-d$ ($1 \le d \le \min(n,M)$). $G(n) = n \bmod (M+1)$; losing iff $N \equiv 0 \pmod{M+1}$ (pair opponent's $d$ with $M+1-d$).
+\item \textbf{Periodicity of Finite-Dependency DP:} If state $n$ depends only on $[n-K, n-1]$ for constant $K$, both 0/1 Win/Lose and bounded SG tables are \textbf{eventually periodic}. For $N \le 10^{18}$, compute a prefix, detect a repeated window of length $\ge K$ to find $(\text{pre}, \text{per})$, and map $n \ge \text{pre} \mapsto \text{dp}[\text{pre} + (n-\text{pre}) \bmod \text{per}]$.
+\item \textbf{Move Duplication \& Mirroring Strategy:} Pair every move of the opponent with a symmetric copy in an identical independent region so you always have a reply:
+  \begin{itemize}[leftmargin=1em, itemsep=0pt, topsep=0pt]
+  \item \emph{2 Equal Piles $(x,y)$:} $x=y \implies$ Second duplicates and wins (every equal pair cancels). $x \neq y \implies$ First equalizes to $(\min,\min)$ and wins (e.g.\ $(2,5)\to(2,2)$).
+  \item \emph{Bowling Pins} (row of $N$, knock 1 pin or 2 adjacent): First \textbf{ALWAYS} wins ($N\ge 1$). Knock middle 1 pin if $N$ odd, middle 2 pins if $N$ even $\to$ two equal halves, then mirror every move.
+  \item \emph{Black Out ($5 \times 6$ grid):} Color contiguous cells in a row or column black (some may already be black, not all). First colors the entire 3rd row (24 white cells left, symmetric across row 3), then mirrors every move across row 3 (e.g.\ top 4 cells of col 1 $\to$ bottom 4 cells of col 1; full row $\to$ symmetric full row). \textbf{Trap:} matching cell counts without geometric symmetry fails (can leave 2 white cells in different rows/cols).
+  \item \emph{Coin in Grid ($N\times M$):} Coin at $(N,M)$, decrease row only OR column only. Maps directly to 2-pile Nim $(N,M)$ (0-based terminal $(0,0)$; or $(N-1,M-1)$ if 1-based terminal $(1,1)$).
+  \end{itemize}
+\item \textbf{Move Cancellation (Poker / Bogus Nim):} Normal Nim where players may also \textbf{add} stones (up to original pile size / finite reserve). Adding never helps a losing player: the winner immediately removes those exact $d$ stones, restoring the state. Identical to Normal Nim ($\text{XOR}=0$ loses).
+\item \textbf{Strategy Stealing (Non-Constructive Existence):} In symmetric/monotone finite no-draw games, assume Second wins and ``steal'' Second's reply on Turn 1:
+  \begin{itemize}[leftmargin=1em, itemsep=0pt, topsep=0pt]
+  \item \emph{Chomp ($n\times m$):} $(1,1)$ poisoned; pick $(r,c)$ and eat all $(x,y)$ with $x\ge r, y\ge c$. First \textbf{ALWAYS} wins for all $(n,m) \neq (1,1)$! Proof: if losing, eat top-right $(n,m)$ and steal Second's winning reply $(r,c)$ on Turn 1 (its quadrant already includes $(n,m)$). Known constructive moves: $n=m \Rightarrow$ eat $(2,2)$ then mirror; $2\times m \Rightarrow$ eat $(2,m)$.
+  \item \emph{Hex ($n\times n$):} P1 connects Top-Bottom, P2 connects Left-Right; no draws (Hex/Brouwer theorem). First \textbf{ALWAYS} wins for all $n\ge 1$: extra friendly stones never hurt, so place a dummy stone and play P2's strategy (if told to play on dummy, play anywhere).
+  \end{itemize}
+\item \textbf{3 Pillars of Game-Solving:} (a) Win/Lose rules, (b) Base case analysis (many games behave like Normal Nim except bottom cases), (c) Winning strategy (Nim reduction, duplication/cancellation, decoupling dependent subgames, small-$N$ pattern discovery, Grundy / W-numbers / Remoteness / Suspense; non-impartial or complex rules like IOI 2001 Ioiwari $\to$ search/DP/minimax).
+\end{itemize}
+
+% ----------------------------------------------------------------------------
+\subsubsection*{2. Game of Nim \& Mis\`ere Nim}
+% ----------------------------------------------------------------------------
+\begin{itemize}[leftmargin=1.1em, itemsep=1pt, topsep=2pt, parsep=0pt]
+\item \textbf{Standard Normal Nim:} $m$ piles $a_0,\dots,a_{m-1}\ge 0$. Pick one pile $i$ ($a_i>0$) and remove $1..a_i$ stones. Terminal: all $0$ (loses).
+\item \textbf{Bouton's Theorem:} Nim-sum $S = a_0 \oplus a_1 \oplus \dots \oplus a_{m-1}$ (every binary column has even count of 1s iff $S=0$). \textbf{Losing ($P$) iff $S = 0$; Winning ($N$) iff $S \neq 0$.}
+  Examples: $(6,9,3) \Rightarrow 0110 \oplus 1001 \oplus 0011 = 1100 \neq 0$ (Win); $(1,2,3)\Rightarrow 0$ (Lose); $(1,4,7)\Rightarrow 2$ (Win); $(3,4,5)\Rightarrow 2$, reduce $3\to 1$ giving $(1,4,5)$.
+\item \textbf{3-Property Proof (XOR Tree = Game Tree):}
+  \begin{enumerate}[leftmargin=1.2em, itemsep=0pt, topsep=0pt]
+  \item \emph{Base:} $\bigoplus(0,\dots,0)=0$ (matches terminal $P$).
+  \item \emph{From $S=0$:} Decreasing any single $a_i$ to $a'_i < a_i$ changes at least one bit, so $S' = a_i \oplus a'_i \neq 0$ (all children are $N$).
+  \item \emph{From $S\neq 0$:} Let $b$ be the MSB of $S$. Some pile $a_i$ has bit $b$ set; setting $a'_i = a_i \oplus S$ turns bit $b$ from $1\to 0$, guaranteeing $a'_i < a_i$ and $S'=0$ (exists $P$ child). Take $a_i - (a_i \oplus S)$ stones.
+  \end{enumerate}
+\item \textbf{Mis\`ere Nim (Last mover LOSES):} Same moves; terminal all $0$ \textbf{WINS}.
+  \begin{itemize}[leftmargin=1em, itemsep=0pt, topsep=0pt]
+  \item If \textbf{ALL} $a_i \le 1$: First wins iff count of $1$-piles is \textbf{EVEN} ($S = 0$).
+  \item If $\exists\, a_i \ge 2$: \textbf{IDENTICAL} to Normal Nim (First wins iff $S \neq 0$).
+  \end{itemize}
+\item \textbf{Mis\`ere Proof ($S_1 \to S_2 \to S_3$):} Let $S_3$ be an odd count of $1$-piles (losing base) and $S_2$ be a state with \emph{exactly one} pile $>1$ and all others $\le 1$ (e.g.\ $[5,1,1]$ or $[5,1,1,1]$). Note $S(S_2)\neq 0$ always (high bits appear only in that one pile). From $S_2$, reduce the unique $>1$ pile to $0$ or $1$ to leave an \textbf{ODD} count of $1$-piles ($S_3$). From any $S_1$ with $\ge 2$ piles $>1$ and $S\neq 0$, play Normal Nim ($S\to 0$): the opponent can never clear all $>1$ piles in one move, so the game must reach $S_2$ on \emph{your} turn.
+\end{itemize}
+
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize, numbers=none, frame=single, xleftmargin=2pt, xrightmargin=2pt]
+// Normal Nim move {idx, take} ({-1,0} if lose)
+pair<int,ll> nim_find_move(const vector<ll>& a) {
+  ll x = 0; for (ll v : a) x ^= v;
+  if (!x) return {-1, 0};
+  for (int i = 0; i < (int)a.size(); i++)
+    if ((a[i] ^ x) < a[i]) return {i, a[i] - (a[i] ^ x)};
+  return {-1, 0};
+}
+bool misere_nim(const vector<ll>& a) {
+  ll x = 0; bool all_one = true;
+  for (ll v : a) { x ^= v; if (v > 1) all_one = false; }
+  return all_one ? (x == 0) : (x != 0);
+}
+\end{lstlisting}
+
+% ----------------------------------------------------------------------------
+\subsubsection*{3. Nim Variants, Reductions \& Classic ICPC Games}
+% ----------------------------------------------------------------------------
+\begin{itemize}[leftmargin=1.1em, itemsep=1pt, topsep=2pt, parsep=0pt]
+\item \textbf{Moore's $\text{Nim}_k$:} Pick $1..k$ distinct piles and remove any positive amount from each. Write every $a_i$ in binary; let $c_b$ be the count of piles with bit $b$ set. \textbf{Losing iff $c_b \equiv 0 \pmod{k+1}$ for EVERY bit $b$.}
+  \emph{Ex:} $(1,2,3,3), k=2 \Rightarrow c_0=3, c_1=3 \equiv 0 \pmod 3 \Rightarrow$ Lose.
+  \emph{Proof:} Changing $\le k$ piles breaks an all-zero-mod-$(k+1)$ state. From non-zero, greedily fix bits MSB $\to$ LSB using $\le k$ chosen piles (already chosen piles can adjust lower bits freely). $k=1$ is standard Nim.
+\item \textbf{Nim with Skip Moves:} Normal Nim + P1 has $A$ skips, P2 has $B$ skips (skip passes turn).
+  $A=B \Rightarrow$ skips cancel (Move Cancellation) $\to$ Normal Nim ($S\neq 0$).
+  $A>B \Rightarrow$ P1 \textbf{ALWAYS} wins (if losing in Nim, spend 1 skip immediately to hand losing Nim to P2 with $A-1\ge B$, then cancel P2's skips). $A<B \Rightarrow$ P2 \textbf{ALWAYS} wins.
+\item \textbf{Prime-Power Division:} Integer $N = \prod p_i^{e_i}$; move divides $N$ by $p_i^c$ ($1\le c\le e_i$, single prime); terminal $N=1$. Exponents $\{e_i\}$ are independent Nim piles; losing iff $\bigoplus e_i = 0$. \emph{Ex:} $N=1440600 = 2^3\cdot 3^1\cdot 5^2\cdot 7^4 \Rightarrow \{3,1,2,4\}$.
+\item \textbf{Staircase Nim (1D \& Trees):}
+  \begin{itemize}[leftmargin=1em, itemsep=0pt, topsep=0pt]
+  \item \emph{1D (0-based floor = step 0):} Move $d\ge 1$ coins from step $i\ge 1$ to $i-1$; terminal all at step 0. \textbf{ONLY ODD steps matter:} losing iff $a_1 \oplus a_3 \oplus a_5 \oplus \dots = 0$. \emph{Cancellation:} opponent's move even $2k \to 2k-1$ is immediately pushed $2k-1 \to 2k-2$. \textbf{Trap:} ground MUST be index 0 (if 1-based, shift by $-1$).
+  \item \emph{Trees / Multi-Sink Forest:} Rooted tree with $\text{dep}[\text{root}]=0$, push $d\ge 1$ stones $u \to \text{par}[u]$. Losing iff $\bigoplus_{\text{dep}[u]\text{ odd}} a_u = 0$ (general: $\text{dist\_to\_nearest\_sink}(u) \bmod 2 = 1$).
+  \end{itemize}
+\item \textbf{Northcott's Game:} $m$ columns, 1 Red at $r_i$, 1 Blue at $b_i$; move own color toward (or away from) opponent without jumping. Each column is a Nim pile of size $|r_i - b_i| - 1$ (empty cells strictly between). Backward moves cancel via Poker Nim! (Visually partisan, behaves like Normal Nim.) \emph{Restricted 1-or-2 step variant:} forward-only gap $g$ has $G(g)=g \bmod 3$; bounded backward $\to$ DP on $(r,b)$.
+\item \textbf{Nimble Game:} Coins on 0-based cells $0..n-1$ (multiple coins may share a cell); move 1 coin from $i\ge 1$ to any $0\le j < i$; terminal all on cell 0. Each coin at $i$ is a Nim pile of size $i$ (1-based: $i-1$). Losing iff XOR of $i$ over cells with ODD coin count $= 0$.
+\item \textbf{Silver Dollar Game (No-Passing Coin Strip):} $k$ coins on distinct 1-based cells $1\le p_1 < \dots < p_k$ (virtual wall $p_0=0$; 0-based wall $-1$). Slide 1 coin left without passing/sharing.
+  \begin{itemize}[leftmargin=1em, itemsep=0pt, topsep=0pt]
+  \item \emph{Why naive consecutive gaps fail:} $\{2,5,7,11\}\to\{1,2,1,3\}$, moving $7\to 6$ gives $\{1,2,0,4\}$ (increases another pile!).
+  \item \emph{Why left-to-right pairing fails:} On $\{2,4,6\}$, pairing $(2,4)$ leaves $6$ free; moving $4\to 3$ grows $6$'s gap!
+  \item \emph{Exact Reduction (Right-to-Left Pairing):} Pair $(p_{k-1},p_k), (p_{k-3},p_{k-2}),\dots$; if $k$ is \textbf{ODD}, pair $(p_0=0, p_1)$. Pile sizes are gaps $p_i - p_{i-1} - 1$ (equivalent to Staircase Nim on gaps!). \emph{Ex:} $\{5,6\}\to(0)$ Lose; $\{5,8\}\to(2)$; $\{2,4,6\}\to(0,2),(4,6)\Rightarrow\{1,1\}$ Lose; $\{2,5,7,11\}\Rightarrow\{2,3\}$; $\{2,5,7,11,20\}\Rightarrow\{1,1,8\}$.
+  \end{itemize}
+\item \textbf{21 Game \& 100 Game (Increasing Count):} Add $+1, +2, +3$; first to exceed 20 (say 21) loses (Mis\`ere!). Winning targets to say are $4,8,12,16,20$ (if P1 must start at $1$, P2 hits $4,8,12,16,20$ and wins). General Mis\`ere limit $T$ with step $1..M$: targets $(T-1)-k(M+1)$. Normal ``100 Game'' (step $1..10$, first to hit 100 wins): targets $100-11k \Rightarrow 1,12,23,\dots,89,100$ (P1 says 1 and wins).
+\item \textbf{Fibonacci Nim:} 1 pile $n\ge 1$. Turn 1: take $1\le x < n$ ($n=1$ loses!). Later turns: $1\le x \le 2\cdot\text{prev}$. \textbf{First loses iff $n$ is a Fibonacci number} ($1,2,3,5,8,13,\dots$). Min winning first move = smallest Fibonacci term $F_{i_k}$ in greedy Zeckendorf sum $n = F_{i_1}+\dots+F_{i_k}$ (since non-consecutive $\Rightarrow F_j > 2F_{i_k}$, opponent cannot reach the next term).
+\item \textbf{Euclid's Game:} Pair $(a,b)$ with $a\ge b > 0$; subtract $kb$ ($k\ge 1, a-kb\ge 0$); reaching $0$ wins. \textbf{Wins immediately iff $a \bmod b = 0$ or $a \ge 2b$} (overflow-safe: \texttt{a - b >= b}); else forced to $(b, a-b)$. \emph{Proof:} when $a\ge 2b$ and $r=a\bmod b > 0$, current player chooses between $(b,r)$ and $(b+r,b)$ (which forces opponent to $(b,r)$), picking whichever wins!
+\item \textbf{Matching Game (Undirected Geography):} Undirected graph $G$, token at $u$, move to unvisited neighbor. \textbf{First wins from $u \iff u$ belongs to EVERY Maximum Matching of $G$} ($\text{MM}(G) > \text{MM}(G\setminus\{u\})$).
+  \emph{Proof:} ($\Leftarrow$) If some max matching $M$ misses $u$, every move $u\to v$ lands on matched $v$, and Second follows $M$-edges forever (reaching an unmatched vertex would form an augmenting path, contradiction). ($\Rightarrow$) First follows $u$'s edge in any max matching $M$, leaving $M\setminus\{uv\}$ missing $v$ in $G\setminus\{u\}$. \emph{Trees:} $O(N)$ greedy DP + rerooting. \textbf{Warning:} Directed Generalized Geography is PSPACE-complete.
+\item \textbf{Range-Query Nim \& DS + Games:}
+  \begin{itemize}[leftmargin=1em, itemsep=0pt, topsep=0pt]
+  \item \emph{Range Normal Nim $[l,r]$:} Prefix XOR / BIT / SegTree.
+  \item \emph{Distinct-Element Range Mis\`ere Nim $[l,r]$:} Offline BIT / Persistent SegTree for distinct XOR + Sparse Table/SegTree for $\max_{l..r} a_i \le 1$ (flips winner iff $\max \le 1$).
+  \item \emph{Range Bounded Nim (max take $k$):} Replace $a_i \gets a_i \bmod (k+1)$ before building DS.
+  \item \emph{General Rule:} Map every object to its SG value first, then query XOR via DS (BIT, SegTree, HLD, Mo's, Wavelet Tree).
+  \end{itemize}
+\item \textbf{Pots of Gold Warning (NOT Nim/SG):} Take coins from left/right end of array to maximize score. Winning depends on score, not last move $\to$ Interval DP: $\text{dp}[l][r] = \max(a_l - \text{dp}[l+1][r],\; a_r - \text{dp}[l][r-1])$.
+\end{itemize}
+
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize, numbers=none, frame=single, xleftmargin=2pt, xrightmargin=2pt]
+bool moores_nim_k(const vector<ll>& a, int k) {
+  for (int b = 0; b <= 60; b++) {
+    int c = 0; for (ll v : a) c += (v >> b) & 1;
+    if (c % (k + 1) != 0) return true;
+  }
+  return false;
+}
+ll fibonacci_nim_min_move(ll n) { // 0 if losing
+  if (n <= 1) return 0;
+  vector<ll> f = {1, 2};
+  while (f.back() <= n - f[f.size() - 2])
+    f.push_back(f.back() + f[f.size() - 2]);
+  if (f.back() == n) return 0;
+  ll rem = n, last = 0;
+  for (int i = (int)f.size() - 1; i >= 0; i--)
+    if (f[i] <= rem) rem -= f[i], last = f[i];
+  return last;
+}
+bool euclid_game_wins(ll a, ll b) { // overflow-safe
+  if (a < b) swap(a, b);
+  if (b == 0) return false;
+  if (a % b == 0 || a - b >= b) return true;
+  return !euclid_game_wins(b, a - b);
+}
+\end{lstlisting}
+
+% ----------------------------------------------------------------------------
+\subsubsection*{4. Sprague-Grundy Theorem \& MEX vs XOR Rule}
+% ----------------------------------------------------------------------------
+\begin{itemize}[leftmargin=1.1em, itemsep=1pt, topsep=2pt, parsep=0pt]
+\item \textbf{Minimum Excludant ($\operatorname{mex}$):} $\operatorname{mex}(S) = \min\{x \in \mathbb{Z}_{\ge 0} : x \notin S\}$.
+  Examples: $\operatorname{mex}(\emptyset)=0$, $\operatorname{mex}(\{1,2,3\})=0$, $\operatorname{mex}(\{0,2,4,\dots\})=1$, $\operatorname{mex}(\{0,1,4,7,12\})=2$, $\operatorname{mex}(\{0,1,2,\dots\})=\omega$, $\operatorname{mex}(\{0,1,2,\dots,\omega\})=\omega+1$. Compute in $O(|S|)$ with a boolean array of size $|S|+1$.
+\item \textbf{Sprague-Grundy Theorem (Impartial, Normal Play, DAG):} Every impartial game state $u$ is equivalent to a single Nim heap of size $G(u)$ (Grundy number / Nimber):
+  $$G(\text{terminal}) = 0, \qquad G(u) = \operatorname{mex}\{G(v) : u \to v\}.$$
+  State $u$ is $P$ (Losing) iff $G(u) = 0$; $N$ (Winning) iff $G(u) > 0$.
+\item \textbf{Why $\operatorname{mex}$ = Nim Heap Size:} If $\operatorname{mex}(S) = p$, then every value $0,1,\dots,p-1$ is reachable (all standard Nim reductions exist), while any reachable $q > p$ acts like adding stones in Poker Nim (useless via Move Cancellation!).
+\item \textbf{EXPLICIT MEX vs XOR DECISION RULE:}
+  \begin{itemize}[leftmargin=1em, itemsep=0pt, topsep=0pt]
+  \item \textbf{MEX = OR (Choices):} Player chooses ONE legal move among options $m_1,\dots,m_r \implies G(u) = \operatorname{mex}\{G(m_1),\dots,G(m_r)\}$.
+  \item \textbf{XOR = AND (Independent Subgames):} Disjunctive sum $G_1 + \dots + G_k$ (move in 1 subgame) $\implies G(G_1+\dots+G_k) = G(G_1) \oplus \dots \oplus G(G_k)$.
+  \item \textbf{BOTH (Take-and-Break / Splitting Games):} One move replaces $u$ with multiple independent subgames $\{g_1,\dots,g_m\} \implies$ \textbf{XOR inside, MEX outside}:
+    $$G(u) = \operatorname{mex}_{u \to \{g_1,\dots,g_m\}} \big(G(g_1) \oplus \dots \oplus G(g_m)\big).$$
+  \end{itemize}
+\item \textbf{Classic SG Examples:}
+  \begin{itemize}[leftmargin=1em, itemsep=0pt, topsep=0pt]
+  \item \emph{1-Pile Take $\{1,2,3\}$:} $G(n) = n \bmod 4$.
+  \item \emph{Floor Division $\{2,3,6\}$:} Given $N$, move $N \to \lfloor N/2\rfloor, \lfloor N/3\rfloor, \lfloor N/6\rfloor$; terminal $N=0$ ($G(0)=0$).
+  \item \emph{Knights on $N\times N$ Board ($K$ knights):} 4 moves $\text{dr}=\{1,-1,-2,-2\}, \text{dc}=\{-2,-2,1,-1\}$ (strictly decreases $r+c$); multiple knights may share a cell. Total SG $= \bigoplus G(r_i, c_i)$ (see $8\times 8$ table in Sec.\ 7).
+  \item \emph{Sticks (CEOI 2000):} $N\le 10$ rows of $1..S_i \le 10$; remove up to 3 consecutive numbers. Small limits $\to$ 10-bit mask DP without splitting; large limits $\to$ Take-and-Break XOR of resulting segments.
+  \item \emph{2D Chocolate Bar (Take-and-Break):} Remove last row/col OR split horizontally/vertically into 2 pieces ($1\times 1$ eaten): $G(r,c) = \operatorname{mex}\{G(r-1,c), G(r,c-1), G(r,k)\oplus G(r,c-k), G(k,c)\oplus G(r-k,c)\}$.
+  \end{itemize}
+\item \textbf{DAG vs Cyclic Graphs:} Memoized DFS computes DAG SG in $O(V+E)$. If the graph has \textbf{cycles}, DAG SG fails (infinite recursion \& Draw states) $\to$ use iterative Kahn-BFS Retrograde Analysis in \texttt{Game\_Theory\_Retrograde\_Graph.cpp}.
+\item \textbf{CRITICAL MIS\`ERE WARNING:} There is \textbf{NO} general Sprague-Grundy theorem for Disjunctive Long Mis\`ere! Setting $G(\text{terminal})=1$ collapses states to $\{0,1\}$ and fails even on Nim ($(2,2)$ loses while $(1,1)$ wins). Use \texttt{misere\_nim} for Nim, or W-numbers for Short/WTIA Mis\`ere (Sec.\ 7).
+\end{itemize}
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize, numbers=none, frame=single, xleftmargin=2pt, xrightmargin=2pt]
+int get_mex(const vector<int>& vals) {
+  int m = vals.size(); vector<char> seen(m + 1, 0);
+  for (int x : vals) if (x >= 0 && x <= m) seen[x] = 1;
+  int r = 0; while (seen[r]) r++; return r;
+}
+int dag_sg(int u) { // O(V + E), init sg_dp to -1
+  if (sg_dp[u] != -1) return sg_dp[u];
+  vector<int> v;
+  for (int nxt : adj[u]) v.push_back(dag_sg(nxt));
+  return sg_dp[u] = get_mex(v);
+}
+\end{lstlisting}
+\end{minipage}
+
+% ----------------------------------------------------------------------------
+\subsubsection*{5. Grundy Examples \& Closed-Form Patterns}
+% ----------------------------------------------------------------------------
+\emph{Contest workflow:} When $N$ is huge ($10^9..10^{18}$), write brute-force \texttt{mex} DP for small $n$, print $G(0..200)$, and extract either an $O(1)$ closed form or $(\text{precycle}, \text{period})$.
+
+\begin{itemize}[leftmargin=1.1em, itemsep=1pt, topsep=2pt, parsep=0pt]
+\item \textbf{Take $2^m$ stones ($m\ge 0$, up to $2^{90}$):} $G(n) = n \bmod 3$ (sequence $0,1,2,0,1,2,\dots$; since $2^m \bmod 3 \in \{1,2\}$, never $0$).
+\item \textbf{Take $1$ or any prime:} $G(n) = n \bmod 4$ ($\{1,2,3\}$ reach all smaller residues mod 4; no move is $\equiv 0 \pmod 4$).
+\item \textbf{Take any positive EVEN $< n$, OR whole pile iff $n$ ODD:} Two terminal states: $n=0$ and $n=2$!
+  Sequence ($n\ge 0$): $0,1,0,2,1,3,2,4,3,5,4,\dots$
+  $$G(0)=0,\quad G(2k) = k-1,\quad G(2k-1) = k \quad (k\ge 1).$$
+\item \textbf{Take $1 \le v \le \lfloor n/2 \rfloor$ (At Most Half):} Terminals $n=0,1$.
+  Sequence ($n\ge 0$): $0,0,1,0,2,1,3,0,4,2,5,1,6,3,7,\dots$
+  $$G(2k) = k, \qquad G(2k+1) = G(k).$$
+  Binary shortcut: strip trailing 1-bits, shift right by 1: \texttt{while(n\&1) n>>=1; return n>>1;}.
+\item \textbf{Doubloon Game ($S\le 10^9$, take $k^m$, $1\le k\le 100$):} Find \textbf{minimum} winning first move (or $0$ if losing). Let $x = S \bmod (k+1)$:
+  \begin{itemize}[leftmargin=1em, itemsep=0pt, topsep=0pt]
+  \item If $k$ is \textbf{EVEN} and $x = k$: First wins, min winning move is $k$.
+  \item Otherwise: if $x \bmod 2 = 1$ First wins with min move $1$; else $0$ (Lose).
+  \end{itemize}
+  \emph{Why:} $k$ odd $\implies k^m$ odd (parity only); $k$ even $\implies k^m \bmod (k+1)$ alternates $1, k$.
+\item \textbf{Shuriken Game ($S\le 10^5$, take $1..K$, $2\le K\le 100$):} Cannot repeat opponent's last move $T$ (no duplication). State $(n, \text{last})$; try $v \in [1..K]\setminus\{\text{last}\}, v \le n$; find smallest $v$ leading to $G(n-v, v)=0$.
+\item \textbf{Lasker's Nim (Take-and-Break):} Either remove $1..n$ stones from 1 pile, OR split 1 pile ($n\ge 2$) into 2 non-empty piles $(i, n-i)$.
+  Sequence: $0,1,2,4,3,5,6,8,7,9,10,12,\dots$ For all $k\ge 0$:
+  $$G(0)=0,\; G(4k+1)=4k+1,\; G(4k+2)=4k+2,$$
+  $$G(4k+3)=4k+4,\; G(4k+4)=4k+3.$$
+  Equivalently ($n\ge 1$): $n\bmod 4 = 3 \to n+1$; $n\bmod 4 = 0 \to n-1$; else $n$.
+\item \textbf{Game of Kayles:} Row of $n$ pins/bottles; knock 1 pin OR 2 adjacent pins (splits into $\le 2$ independent groups). Precycle length 71 (last irregularity $n=70$), then strictly \textbf{periodic with period 12} from $n=72$:
+  $G(n) = G(72 + (n-72)\bmod 12)$ for $n\ge 72$ (full table below).
+\item \textbf{Dawson's Kayles / Dawson's Chess:} Knock \textbf{EXACTLY 2} adjacent pins (terminals $n=0,1$).
+  \textbf{Dawson's Kayles:} last irregularity $n=52$ ($G(52)=2$ vs $G(86)=9$), \textbf{period 34} starting at $n=53$.
+  \textbf{Dawson's Chess:} shifted by 1 ($\text{Chess}(n)=\text{Kayles}(n+1)$), period 34 starting at $n=52$.
+\item \textbf{Coins in a DAG \& Annihilation Trap:} Total SG $= \bigoplus G(u)$ over all coins (only odd-count vertices contribute). \emph{Annihilation Variant} (``if 2 coins occupy the same vertex, both disappear''): \textbf{DOES NOT CHANGE THE ANSWER!} Two coins at $u$ already cancel via $G(u)\oplus G(u)=0$ (fake dependency trap).
+\end{itemize}
+
+\end{multicols}
+
+% --- Full-Width Compact Kayles Table (n = 0..83) ---
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{r|cccccccccccc}
+\multicolumn{13}{c}{\textbf{Game of Kayles $G(n)$ for $n = 0..83$} (bold = precycle irregularities; row $72+$ repeats with period 12)} \\
+\hline
+$n \setminus r$ & $+0$ & $+1$ & $+2$ & $+3$ & $+4$ & $+5$ & $+6$ & $+7$ & $+8$ & $+9$ & $+10$ & $+11$ \\
+\hline
+$0+$  & \textbf{0} & 1 & 2 & \textbf{3} & 1 & 4 & \textbf{3} & 2 & 1 & \textbf{4} & 2 & \textbf{6} \\
+$12+$ & 4 & 1 & 2 & \textbf{7} & 1 & 4 & \textbf{3} & 2 & 1 & \textbf{4} & \textbf{6} & 7 \\
+$24+$ & 4 & 1 & 2 & 8 & \textbf{5} & 4 & \textbf{7} & 2 & 1 & 8 & \textbf{6} & 7 \\
+$36+$ & 4 & 1 & 2 & \textbf{3} & 1 & 4 & 7 & 2 & 1 & 8 & 2 & 7 \\
+$48+$ & 4 & 1 & 2 & 8 & 1 & 4 & 7 & 2 & 1 & \textbf{4} & 2 & 7 \\
+$60+$ & 4 & 1 & 2 & 8 & 1 & 4 & 7 & 2 & 1 & 8 & \textbf{6} & 7 \\
+$72+$ (period 12) & 4 & 1 & 2 & 8 & 1 & 4 & 7 & 2 & 1 & 8 & 2 & 7 \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{multicols}{2}
+
+% ----------------------------------------------------------------------------
+\subsubsection*{6. Coin Turning Games, Tartan \& Nim Multiplication}
+% ----------------------------------------------------------------------------
+\begin{itemize}[leftmargin=1.1em, itemsep=1pt, topsep=2pt, parsep=0pt]
+\item \textbf{3 Identification Conditions (Spot Any Coin-Turning / Bulb-Toggle Game):}
+  \begin{enumerate}[leftmargin=1.2em, itemsep=0pt, topsep=0pt]
+  \item \emph{Binary State:} Every cell/coin/bulb is binary ($0/1$, Off/On, T/H).
+  \item \emph{Strict Monotonic Anchor (Crucial):} Move \textbf{MUST} flip the maximum (rightmost in 1D; SE / max-coordinate in 2D/3D) affected cell strictly $1 \to 0$ (never $0 \to 1$).
+  \item \emph{Left/Upper Toggles Only:} Any other toggled cells must have coordinates $\le$ the anchor (may flip $0\to 1$ or $1\to 0$).
+  \end{enumerate}
+\item \textbf{Why Active 1s Decompose Independently:} Pretend each Head ($1$) is an independent subgame allowing overlapping Heads mod 2. Toggling an existing Head creates two overlapping subgames at that cell with identical SG $g$, and $g \oplus g = 0$ matches the physical flip back to Tail ($0$)! Thus under Normal Play (terminal all $0$s):
+  $$\text{Total SG} = \bigoplus_{\text{pos is H}} g(\text{pos}), \qquad \text{First wins iff Total SG} \neq 0.$$
+\item \textbf{3-Case Turning Turtles Proof (1-based $g(x)=x$):} (1) Flip $k$-th H alone $\to$ remove pile $k$; (2) flip $k$-th H \& $t$-th T ($t<k$) $\to$ reduce pile $k$ to $t$; (3) flip $k$-th H \& $t$-th H ($t<k$) $\to$ reduces $k\to t$ creating equal pair $(t,t)$ which cancels by duplication/XOR!
+\item \textbf{1D Coin-Turning Family (WATCH 0- vs 1-BASED INDEXING!):}
+  \begin{itemize}[leftmargin=1em, itemsep=0pt, topsep=0pt]
+  \item \emph{Turning Turtles (1-based):} Flip H at $x$, optionally 1 coin $1\le y<x \implies g(x)=x$ (0-based: $x+1$).
+  \item \emph{Mis\`ere Turning Turtles (1-based):} Identical to Mis\`ere Nim on Head positions $\{x\}$ (since no duplicates exist, all $\le 1$ means empty $\to$ Win or $\{1\} \to$ Lose).
+  \item \emph{1D Twins (0-based):} Flip H at $x\ge 1$ and \textbf{MUST} flip 1 coin $0\le y<x$ (coin 0 stuck) $\implies g(x)=x$ (1-based: $x-1$; e.g.\ \texttt{THHTTH} $\Rightarrow \{1,2,5\}$).
+  \item \emph{Bounded Twins / Bounded Turtles (dist $\le k$):}
+    0-based Bounded Twins (must flip $y \in [\max(0,x-k), x-1]$): $g(x)=x\bmod(k+1)$.
+    1-based Bounded Turtles (flip $\{x,y\}$ with $x-y\le k$, OR flip $x$ alone \textbf{ONLY IF $x\le k$}): $g(x)=x\bmod(k+1)$.
+    \textbf{Trap:} If single-flip of $x$ is allowed for ALL $x$ regardless of $k$, $0$ is always reachable so $g(x)\neq 0$ and $x\bmod(k+1)$ is \textbf{WRONG}!
+  \item \emph{Mock Turtles (0-based):} Flip H at $x$ and optionally 1 or 2 coins $<x$ (total 1, 2, or 3 coins). $g(x) = 2x + (1 - \text{popcount}(x)\bmod 2)$ = $x$-th \textbf{Odious Number} (odd popcount; Thue-Morse 1-positions):
+    $x=0..14 \Rightarrow 1,2,4,7,8,11,13,14,16,19,21,22,25,26,28$.
+    \emph{Evil/Odious Closure:} $\text{evil}\oplus\text{evil}=\text{evil}$, $\text{odious}\oplus\text{odious}=\text{evil}$, $\text{evil}\oplus\text{odious}=\text{odious}$.
+    \textbf{Instant Shortcut:} ODD \# of Heads $\implies$ First \textbf{ALWAYS} wins (XOR is odious $>0$). EVEN \# of Heads $\implies$ bit 0 cancels, so $\bigoplus g(x)=0 \iff \bigoplus x = 0$ (Normal Nim on 0-based positions $x$!).
+  \item \emph{Ruler Game / Ruler Turtles (1-based):} Flip contiguous segment $[y,x]$ ($1\le y\le x$) with H at $x \implies g(x) = \text{lowbit}(x) = x\ \&\ -x$ ($1,2,1,4,1,2,1,8,1,2,1,4,1,2,1,16,\dots$; Fenwick/BIT connection).
+  \item \emph{Grunt Turtles (0-based):} For H at $x\ge 3$, flip symmetric 4-tuple $\{0, i, x-i, x\}$ with $1\le i < x/2$. $g(0)=g(1)=g(2)=0$, $g(x)=\operatorname{mex}\{g(i)\oplus g(x-i) : 1\le i < x/2\}$ = \textbf{Grundy's Game} ($0,0,0,1,0,2,1,0,2,1,0,2,1,3,2,1,3,2,4,3,0,\dots$; open periodicity $\to$ DP).
+  \end{itemize}
+\item \textbf{2D \& 3D Coin-Turning Games:}
+  \begin{itemize}[leftmargin=1em, itemsep=0pt, topsep=0pt]
+  \item \emph{2D Acrostic Twins (0-based):} Flip H at $(x,y)$ and 1 coin strictly above $(x',y)$ OR strictly left $(x,y')$ (no single flip) $\implies g(x,y) = x \oplus y$ (1-based: $(x-1)\oplus(y-1)$).
+  \item \emph{2D Turning Corners (Non-degenerate, 0-based):} Pick H at $(x_2,y_2)$ ($x_2,y_2\ge 1$) and $0\le x_1<x_2, 0\le y_1<y_2$; flip all 4 corners $\{(x_1,y_1),(x_1,y_2),(x_2,y_1),(x_2,y_2)\}$. Row 0 \& Col 0 inert ($g=0$). $g(x,y) = x \otimes y$ (Nim Multiplication).
+  \item \emph{2D Degenerate Rectangles (1-based!):} If ``flat'' rectangles are allowed --- 1D (2 points same row/col, max drops $1\to 0$) or 0D (single point $1\to 0$) --- add virtual row 0 \& col 0: simply use \textbf{1-BASED} coordinates $(x,y)\ge(1,1)$ with $g(x,y) = x \otimes y$!
+  \item \emph{Why 2D Works:} $(x_1\oplus x_2) \otimes (y_1\oplus y_2) = (x_1\otimes y_1)\oplus(x_1\otimes y_2)\oplus(x_2\otimes y_1)\oplus(x_2\otimes y_2)$.
+  \item \emph{3D Turning Cuboids (0-based strict / 1-based if degenerate flat 2D/1D/0D allowed):} Flip all 8 corners of $[x_1..x_2]\times[y_1..y_2]\times[z_1..z_2]$ with max corner $(x_2,y_2,z_2)$ dropping $1\to 0$. $g(x,y,z) = (x \otimes y) \otimes z$ via 8-term 3D distributivity $(x_1\oplus x_2)\otimes(y_1\oplus y_2)\otimes(z_1\oplus z_2)$.
+  \end{itemize}
+\item \textbf{Nim Multiplication ($\otimes$) Field \& Fermat 2-Powers:}
+  $(\mathbb{Z}_{\ge 0}, \oplus, \otimes)$ is a field ($x\otimes 0=0$, $x\otimes 1=x$, commutative, associative, distributive over $\oplus$, nonzero inverses e.g.\ $6\otimes 9=1$). Every $[0, 2^{2^k}-1] = \text{GF}(2^{2^k})$ is a closed subfield ($k=6 \Rightarrow$ \texttt{uint64\_t} never overflows!).
+  For Fermat 2-powers $M = 2^{2^i} \in \{2,4,16,256,65536,2^{32}\}$: $M\otimes a = Ma$ ($a<M$) and $M\otimes M = M \oplus (M/2)$. Splitting $x = pM\oplus q, y = sM\oplus t$:
+  $$x\otimes y = M\big((p\otimes s)\oplus(p\otimes t)\oplus(q\otimes s)\big) \oplus (q\otimes t) \oplus \big((M/2)\otimes(p\otimes s)\big).$$
+\item \textbf{Tartan Game Theorem ($G = G_1 \times G_2$):} Legal move picks H at $(x,y)$, 1D move $M_1$ ending at $x$ in $G_1$ and $M_2$ ending at $y$ in $G_2$, and toggles all $(x_i,y_j) \in M_1 \times M_2$. Then:
+  $$g(x,y) = g_1(x) \otimes g_2(y).$$
+  \emph{Examples:} Turning Corners $= \text{Twins}\times\text{Twins}$ ($0\times 0$); 2D Turtles $= \text{Turtles}\times\text{Turtles}$ ($1\times 1$); \textbf{Rugs} (toggle any full rectangle $[a..x]\times[b..y]$ with SE H at $(x,y)$) $= \text{Ruler}\times\text{Ruler}$ ($1\times 1$, $g(x,y)=(x\&-x)\otimes(y\&-y)$); $\text{MockTurtles}\times\text{Ruler}$ ($0\times 1$ --- track indexing per dimension separately!).
+  \emph{Worked Ex:} $G_1$ (flip 2 coins dist $\le 4$, 1-based $g_1(x)=(x-1)\bmod 5$) $\times$ $G_2$ (Ruler). Heads at $(100,100)\to 4\otimes 4=6$ and $(4,1)\to 3\otimes 1=3$. Winning move $\{98,100\}\times\{97,98,99,100\}$ reduces $6\to 3$.
+\item \textbf{Tartan Winning Move Reconstruction:} Given total XOR $X\neq 0$, pick H at $(x,y)$ with $v = v_1\otimes v_2$ ($v_1=g_1(x), v_2=g_2(y)$) and $u = v \oplus X < v$. Find $(u_1,u_2)$ with $0\le u_1<v_1, 0\le u_2<v_2$ satisfying $(u_1\otimes u_2)\oplus(u_1\otimes v_2)\oplus(v_1\otimes u_2)=u \iff (u_1\oplus v_1)\otimes(u_2\oplus v_2) = X$ (in $\text{GF}(2^{64})$: $u_2 = (X \otimes (u_1\oplus v_1)^{-1}) \oplus v_2$). Pick 1D moves $M_1: x\to u_1$, $M_2: y\to u_2$, and toggle $M_1\times M_2$.
+\item \textbf{Code Reference:} See \texttt{Game\_Theory\_Coin\_Turning.cpp} for 64-bit \texttt{Nim\_Mul}, \texttt{Nim\_Mul3}, \texttt{tartan\_find\_corner}, and all 9 coin-turning solvers.
+\end{itemize}
+
+\end{multicols}
+
+% --- Full-Width Compact Nim Multiplication (0..15) + Rugs (1..8) ---
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{r|rrrrrrrrrrrrrrrr}
+\multicolumn{17}{c}{\textbf{Nim Multiplication Table $x \otimes y$ for $0..15$} (Turning Corners, 0-based; $\text{GF}(2^4)$)} \\
+\hline
+$\otimes$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\
+\hline
+0  & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+1  & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\
+2  & 0 & 2 & 3 & 1 & 8 & 10 & 11 & 9 & 12 & 14 & 15 & 13 & 4 & 6 & 7 & 5 \\
+3  & 0 & 3 & 1 & 2 & 12 & 15 & 13 & 14 & 4 & 7 & 5 & 6 & 8 & 11 & 9 & 10 \\
+4  & 0 & 4 & 8 & 12 & 6 & 2 & 14 & 10 & 11 & 15 & 3 & 7 & 13 & 9 & 5 & 1 \\
+5  & 0 & 5 & 10 & 15 & 2 & 7 & 8 & 13 & 3 & 6 & 9 & 12 & 1 & 4 & 11 & 14 \\
+6  & 0 & 6 & 11 & 13 & 14 & 8 & 5 & 3 & 7 & 1 & 12 & 10 & 9 & 15 & 2 & 4 \\
+7  & 0 & 7 & 9 & 14 & 10 & 13 & 3 & 4 & 15 & 8 & 6 & 1 & 5 & 2 & 12 & 11 \\
+8  & 0 & 8 & 12 & 4 & 11 & 3 & 7 & 15 & 13 & 5 & 1 & 9 & 6 & 14 & 10 & 2 \\
+9  & 0 & 9 & 14 & 7 & 15 & 6 & 1 & 8 & 5 & 12 & 11 & 2 & 10 & 3 & 4 & 13 \\
+10 & 0 & 10 & 15 & 5 & 3 & 9 & 12 & 6 & 1 & 11 & 14 & 4 & 2 & 8 & 13 & 7 \\
+11 & 0 & 11 & 13 & 6 & 7 & 12 & 10 & 1 & 9 & 2 & 4 & 15 & 14 & 5 & 3 & 8 \\
+12 & 0 & 12 & 4 & 8 & 13 & 1 & 9 & 5 & 6 & 10 & 2 & 14 & 11 & 7 & 15 & 3 \\
+13 & 0 & 13 & 6 & 11 & 9 & 4 & 15 & 2 & 14 & 3 & 8 & 5 & 7 & 10 & 1 & 12 \\
+14 & 0 & 14 & 7 & 9 & 5 & 11 & 2 & 12 & 10 & 4 & 13 & 3 & 15 & 1 & 8 & 6 \\
+15 & 0 & 15 & 5 & 10 & 1 & 14 & 4 & 11 & 2 & 13 & 7 & 8 & 3 & 12 & 6 & 9 \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{multicols}{2}
+
+% ----------------------------------------------------------------------------
+\subsubsection*{7. Compound Games: Disjunctive \& Selective}
+% ----------------------------------------------------------------------------
+Conway's \textbf{12 Compound Games} over subgames $G_1,\dots,G_k$ combine 3 axes:
+\textbf{Movement} (\emph{Disjunctive}: 1 subgame; \emph{Selective}: $\ge 1$ subgames; \emph{Conjunctive}: ALL subgames) $\times$
+\textbf{Ending} (\emph{Long}: all finish; \emph{Short/WTIA} ``Winner Takes It All'': ends once ANY 1 finishes) $\times$
+\textbf{Play} (\emph{Normal} vs \emph{Mis\`ere}).
+
+\begin{itemize}[leftmargin=1.1em, itemsep=1pt, topsep=2pt, parsep=0pt]
+\item \textbf{Family 1 --- Disjunctive Long (1 subgame, ALL finish):}
+  \emph{Normal:} Classic SG sum ($\bigoplus G_i \neq 0$ wins).
+  \emph{Mis\`ere:} NO general SG theorem (Nim $\to$ \texttt{misere\_nim}; general DAG $\to$ state-space DP / Mis\`ere Quotients).
+\item \textbf{Family 2 --- Diminished Disjunctive (Short/WTIA) $\to$ W-Numbers:}
+  Move in 1 subgame; ends IMMEDIATELY when ANY subgame reaches terminal.
+  \begin{itemize}[leftmargin=1em, itemsep=0pt, topsep=0pt]
+  \item \emph{Normal Play:} $W(u) \in \{\text{SL}, \text{SW}, G^*\ge 0\}$.
+    Terminal $\to \text{SL}$ (``Super Losing'', game already over).
+    If $\exists$ child $v$ with $W(v)=\text{SL} \implies W(u)=\text{SW}$ (``Super Winning'', instant 1-move win!).
+    Else $W(u) = \operatorname{mex}\{W(v) : u\to v,\; W(v)\ge 0\}$ (\textbf{ignore $\text{SW}$ children}, since moving to $\text{SW}$ hands opponent an instant win; if all children are $\text{SW}$, $\operatorname{mex}(\emptyset)=0$).
+    \textbf{Combine:} (1) If \textbf{ANY} component is $\text{SL} \Rightarrow$ First \textbf{LOSES} (\textbf{CRITICAL: check SL BEFORE SW!}); (2) else if ANY is $\text{SW} \Rightarrow$ First \textbf{WINS}; (3) else First wins iff $\bigoplus W(s_i) \neq 0$.
+    \emph{Property:} $W(x)=0 \implies G(x)=0$, but $G(x)=0 \not\Rightarrow W(x)=0$!
+  \item \emph{Mis\`ere Play:} \textbf{W-numbers STILL WORK!} $W(u) \in \{\text{SW}, G^*\ge 0\}$ (no $\text{SL}$).
+    Terminal $\to \text{SW}$ (previous mover ended game and lost $\implies$ you already won!).
+    Else $W(u) = \operatorname{mex}\{W(v) : u\to v,\; W(v)\ge 0\}$ (ignore $\text{SW}$ children so you never end the game and lose).
+    \textbf{Combine:} Empty or ANY $\text{SW} \Rightarrow$ First \textbf{WINS}; else First wins iff $\bigoplus W(s_i) \neq 0$.
+  \end{itemize}
+\item \textbf{Family 3 --- Selective Long ($\ge 1$ subgames, ALL finish):}
+  \begin{itemize}[leftmargin=1em, itemsep=0pt, topsep=0pt]
+  \item \emph{Normal Play:} First \textbf{LOSES iff ALL $G_i = 0$} (otherwise simultaneously move every $G_i > 0$ subgame to a $G=0$ child!).
+  \item \emph{Contest Variant ($\ge 1$ but NOT ALL $k$, Normal Long):} First \textbf{LOSES iff ALL $k$ Grundy values $G_i$ are EQUAL!} \emph{Proof:} let $m=\min G_i$; between $1$ and $k-1$ subgames have $G_i > m$, reduce all of them to $m$ (e.g.\ $(2,3,4)\to(2,2,2)$ win; $(3,3,3)$ lose).
+  \item \emph{Mis\`ere Play (Conway's Exact Selective Mis\`ere Theorem):} Call non-terminal components ``active'', and let $\text{Mis-W}/\text{Mis-L}$ be single-component Mis\`ere outcome (terminal $= \text{Mis-W}$).
+    \textbf{0 active} $\Rightarrow$ First WINS.
+    \textbf{1 active $u$} $\Rightarrow$ First WINS iff $u$ is single-game $\text{Mis-W}$.
+    \textbf{$\ge 2$ active} $\Rightarrow$ First \textbf{LOSES iff ALL active components are Normal-$P$ ($G_i = 0$)!}
+    \emph{Nim special case:} loses ONLY on $(1,0,\dots,0)$.
+    \textbf{General DAG Trap:} 2-step chain $2\to 1\to 0$ has $G(2)=0$, so $(2,2)$ LOSES in Selective Long Mis\`ere even though single $(2)$ is $\text{Mis-W}$!
+  \end{itemize}
+\item \textbf{Family 4 --- Shortened Selective (Short/WTIA, $\ge 1$ subgames):}
+  \begin{itemize}[leftmargin=1em, itemsep=0pt, topsep=0pt]
+  \item \emph{Normal Play:} Any already terminal $\Rightarrow$ Lose; else Lose iff ALL $G_i = 0$.
+  \item \emph{Mis\`ere Play:} Any already terminal $\Rightarrow$ Win; else \textbf{Lose iff ALL components are single-game $\text{Mis-L}$!} (Move all $\text{Mis-W}$ components to non-terminal $\text{Mis-L}$ children simultaneously.)
+  \textbf{Contrast Trap:} $(1,1)$ WINS in Selective Long Mis\`ere ($(1,1)\to(0,1)$), but LOSES in Shortened Selective Mis\`ere (any move hits $0$ and ends the game immediately!).
+  \end{itemize}
+\end{itemize}
+
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize, numbers=none, frame=single, xleftmargin=2pt, xrightmargin=2pt]
+// W-numbers: UNVIS=-3, SL=-2, SW=-1
+int calc_w_normal(int u) {
+  if (wn[u] != -3) return wn[u];
+  if (adj[u].empty()) return wn[u] = -2; // SL
+  vector<int> vals;
+  for (int v : adj[u]) {
+    int wv = calc_w_normal(v);
+    if (wv == -2) return wn[u] = -1; // SW
+    if (wv >= 0) vals.push_back(wv);
+  }
+  return wn[u] = get_mex(vals);
+}
+int calc_w_misere(int u) {
+  if (wm[u] != -3) return wm[u];
+  if (adj[u].empty()) return wm[u] = -1; // SW
+  vector<int> vals;
+  for (int v : adj[u]) {
+    int wv = calc_w_misere(v);
+    if (wv >= 0) vals.push_back(wv);
+  }
+  return wm[u] = get_mex(vals);
+}
+\end{lstlisting}
+
+% ----------------------------------------------------------------------------
+\subsubsection*{8. Compound Games: Conjunctive Games}
+% ----------------------------------------------------------------------------
+\emph{Why Grundy fails:} In $8\times 8$ Knights, $G(1,2)=G(7,6)=2$, yet $(1,2)$ finishes in 1 move while $(7,6)$ takes 5 moves. Conjunctive games depend on optimal game length (Minimax / Maximin).
+
+\begin{itemize}[leftmargin=1.1em, itemsep=1pt, topsep=2pt, parsep=0pt]
+\item \textbf{Family 5 --- Conjunctive Short (WTIA) $\to$ Remoteness $r(u)$ (Minimax):}
+  Move in \textbf{ALL} subgames simultaneously; ends immediately when the \textbf{FIRST} subgame hits terminal. Winner finishes \textbf{FAST}, loser stalls \textbf{SLOW}.
+  \begin{itemize}[leftmargin=1em, itemsep=0pt, topsep=0pt]
+  \item \emph{Normal Play} ($r(\text{term})=0$; EVEN = Lose, ODD = Win):
+    If $\exists v$ with $r(v)$ even: $r(u) = 1 + \min\{r(v) : r(v)\text{ even}\}$; else $r(u) = 1 + \max\{r(v)\}$.
+    \textbf{Combine:} $R = \min_i r(s_i)$. First WINS iff $R$ is \textbf{ODD}.
+  \item \emph{Mis\`ere Play} (swap even/odd; $r(\text{term})=0$; EVEN = Win, ODD = Lose):
+    If $\exists v$ with $r(v)$ odd: $r(u) = 1 + \min\{r(v) : r(v)\text{ odd}\}$; else $r(u) = 1 + \max\{r(v)\}$.
+    \textbf{Combine:} $R = \min_i r(s_i)$. First WINS iff $R$ is \textbf{EVEN}.
+  \end{itemize}
+\item \textbf{Family 6 --- Continued Conjunctive Long $\to$ Suspense $s(u)$ (Maximin):}
+  Move in \textbf{ALL NON-TERMINAL} subgames simultaneously (finished ones sit idle); ends when \textbf{ALL} finish. Winner \textbf{PROLONGS} winning subgames to outlast losing ones; loser finishes losing subgames \textbf{FAST}.
+  \begin{itemize}[leftmargin=1em, itemsep=0pt, topsep=0pt]
+  \item \emph{Normal Play} ($s(\text{term})=0$; EVEN = Lose, ODD = Win):
+    If $\exists v$ with $s(v)$ even: $s(u) = 1 + \max\{s(v) : s(v)\text{ even}\}$; else $s(u) = 1 + \min\{s(v)\}$.
+    \textbf{Combine:} $S = \max_i s(s_i)$. First WINS iff $S$ is \textbf{ODD}.
+  \item \emph{Mis\`ere Play} (swap even/odd; $s(\text{term})=0$; EVEN = Win, ODD = Lose):
+    If $\exists v$ with $s(v)$ odd: $s(u) = 1 + \max\{s(v) : s(v)\text{ odd}\}$; else $s(u) = 1 + \min\{s(v)\}$.
+    \textbf{Combine:} $S = \max_i s(s_i)$. First WINS iff $S$ is \textbf{EVEN}.
+  \end{itemize}
+\end{itemize}
+
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize, numbers=none, frame=single, xleftmargin=2pt, xrightmargin=2pt]
+int calc_rem(int u, bool mis = false) { // Conj. Short
+  int &res = rem_dp[mis][u]; if (res != -1) return res;
+  if (adj[u].empty()) return res = 0;
+  int par = mis ? 1 : 0, mnW = INT_MAX, mxL = -1;
+  for (int v : adj[u]) {
+    int rv = calc_rem(v, mis);
+    if ((rv & 1) == par) mnW = min(mnW, rv);
+    else mxL = max(mxL, rv);
+  }
+  return res = (mnW != INT_MAX ? 1 + mnW : 1 + mxL);
+}
+int calc_sus(int u, bool mis = false) { // Conj. Long
+  int &res = sus_dp[mis][u]; if (res != -1) return res;
+  if (adj[u].empty()) return res = 0;
+  int par = mis ? 1 : 0, mxW = -1, mnL = INT_MAX;
+  for (int v : adj[u]) {
+    int sv = calc_sus(v, mis);
+    if ((sv & 1) == par) mxW = max(mxW, sv);
+    else mnL = min(mnL, sv);
+  }
+  return res = (mxW != -1 ? 1 + mxW : 1 + mnL);
+}
+\end{lstlisting}
+
+\end{multicols}
+
+% --- Full-Width Master Summary Table of Conway's 12 Compound Games + Worked Tables ---
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l|c|c|l}
+\multicolumn{4}{c}{\textbf{Master Summary Table: Conway's 12 Compound Games}} \\
+\hline
+\textbf{Movement / Ending} & \textbf{Normal} & \textbf{Mis\`ere} & \textbf{First Player Wins Iff} \\
+\hline
+1. Disjunctive Long (1, ALL) & $G$ & HARD & Normal: $\bigoplus G_i \neq 0$. \; Mis\`ere: NO general SG (Nim $\to$ \texttt{misere\_nim}) \\
+2. Diminished Disj. (1, WTIA) & $W_{\text{norm}}$ & $W_{\text{mis}}$ & Normal: no SL $\land$ (any SW $\lor \bigoplus G^*_i \neq 0$). \; Mis\`ere: empty $\lor$ any SW $\lor \bigoplus G^*_i \neq 0$ \\
+3. Selective Long ($\ge 1$, ALL) & $G$ & $G$+Mis & Normal: $\exists i,\, G_i \neq 0$. \; Mis\`ere: 0 active $\to$ W; 1 active $\to$ Mis-W; $\ge 2$ active $\to \exists$ active $G_i\neq 0$ \\
+3b. Selective $1..k-1$ (Long) & $G$ & --- & Normal: NOT all $k$ values $G_i$ are equal \\
+4. Shortened Selective ($\ge 1$, WTIA) & $G$ & Mis & Normal: no term $\land\, \exists i,\, G_i\neq 0$. \; Mis\`ere: any term $\lor\, \exists i,\, \text{Mis}_i = \text{W}$ \\
+5. Conjunctive Short (ALL, WTIA) & $r_{\text{norm}}$ & $r_{\text{mis}}$ & Normal: $\min r_i$ is ODD. \; Mis\`ere: $\min r_i$ is EVEN \\
+6. Continued Conj. Long (ALL active) & $s_{\text{norm}}$ & $s_{\text{mis}}$ & Normal: $\max s_i$ is ODD. \; Mis\`ere: $\max s_i$ is EVEN \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{2pt}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{r|cccccccccccccc}
+\multicolumn{15}{c}{\textbf{WTIA Example:} Subtraction $\{1,3,4\}$ ($w(n)$ vs $g(n)$)} \\
+\hline
+$n$    & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 \\
+\hline
+$w(n)$ & SL & SW & 0 & SW & SW & 1 & 2 & 0 & 2 & 0 & 1 & 3 & 1 & 2 \\
+$g(n)$ & 0  & 1  & 0 & 1  & 2  & 3 & 2 & 0 & 1 & 0 & 1 & 2 & 3 & 2 \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{2pt}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{cccccccc}
+\multicolumn{8}{c}{\textbf{$8\times 8$ Knight $G(r,c)$}} \\
+\hline
+0 & 0 & 1 & 1 & 0 & 0 & 1 & 1 \\
+0 & 0 & 2 & 1 & 0 & 0 & 1 & 1 \\
+1 & 2 & 2 & 2 & 3 & 2 & 2 & 2 \\
+1 & 1 & 2 & 1 & 4 & 3 & 2 & 3 \\
+0 & 0 & 3 & 4 & 0 & 0 & 1 & 1 \\
+0 & 0 & 2 & 3 & 0 & 0 & 2 & 1 \\
+1 & 1 & 2 & 2 & 1 & 2 & 2 & 2 \\
+1 & 1 & 2 & 3 & 1 & 1 & 2 & 0 \\
+\hline
+\end{tabular}
+\hfill
+\begin{tabular}{cccccccc}
+\multicolumn{8}{c}{\textbf{Knight $W_{\text{norm}}$}} \\
+\hline
+SL & SL & SW & SW & 0 & 0 & 1 & 1 \\
+SL & SL & SW & SW & 0 & 0 & 2 & 1 \\
+SW & SW & SW & SW & 1 & 2 & 3 & 2 \\
+SW & SW & SW & 1  & 2 & 1 & 2 & 1 \\
+0  & 0  & 1  & 2  & 0 & 0 & 1 & 2 \\
+0  & 0  & 2  & 1  & 0 & 0 & 2 & 1 \\
+1  & 2  & 3  & 2  & 1 & 2 & 1 & 2 \\
+1  & 1  & 2  & 1  & 2 & 1 & 2 & 0 \\
+\hline
+\end{tabular}
+\hfill
+\begin{tabular}{cccccccc}
+\multicolumn{8}{c}{\textbf{Knight $W_{\text{mis}}$}} \\
+\hline
+SW & SW & 0 & 0 & 0 & 1 & 0 & 0 \\
+SW & SW & 1 & 0 & 2 & 2 & 1 & 0 \\
+0  & 1  & 1 & 1 & 2 & 1 & 4 & 1 \\
+0  & 0  & 1 & 0 & 3 & 0 & 1 & 0 \\
+0  & 2  & 2 & 3 & 0 & 1 & 0 & 1 \\
+1  & 2  & 1 & 0 & 1 & 0 & 1 & 0 \\
+0  & 1  & 4 & 1 & 0 & 1 & 0 & 1 \\
+0  & 0  & 1 & 0 & 1 & 0 & 1 & 0 \\
+\hline
+\end{tabular}
+\hfill
+\begin{tabular}{cccccccc}
+\multicolumn{8}{c}{\textbf{Knight Remot. $r$}} \\
+\hline
+0 & 0 & 1 & 1 & 2 & 2 & 3 & 3 \\
+0 & 0 & 1 & 1 & 2 & 2 & 3 & 3 \\
+1 & 1 & 1 & 1 & 3 & 3 & 3 & 3 \\
+1 & 1 & 1 & 3 & 3 & 3 & 3 & 5 \\
+2 & 2 & 3 & 3 & 4 & 4 & 5 & 5 \\
+2 & 2 & 3 & 3 & 4 & 4 & 5 & 5 \\
+3 & 3 & 3 & 3 & 5 & 5 & 5 & 5 \\
+3 & 3 & 3 & 5 & 5 & 5 & 5 & 6 \\
+\hline
+\end{tabular}
+\hfill
+\begin{tabular}{cccccccc}
+\multicolumn{8}{c}{\textbf{Knight Susp. $s$}} \\
+\hline
+0 & 0 & 1 & 1 & 2 & 2 & 3 & 3 \\
+0 & 0 & 1 & 1 & 2 & 2 & 3 & 3 \\
+1 & 1 & 1 & 3 & 3 & 3 & 3 & 3 \\
+1 & 1 & 3 & 3 & 3 & 3 & 5 & 5 \\
+2 & 2 & 3 & 3 & 4 & 4 & 5 & 5 \\
+2 & 2 & 3 & 3 & 4 & 4 & 5 & 5 \\
+3 & 3 & 3 & 5 & 5 & 5 & 5 & 5 \\
+3 & 3 & 3 & 5 & 5 & 5 & 5 & 6 \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{multicols}{2}
+
+% ----------------------------------------------------------------------------
+\subsubsection*{9. Wythoff's Game}
+% ----------------------------------------------------------------------------
+\begin{itemize}[leftmargin=1.1em, itemsep=1pt, topsep=2pt, parsep=0pt]
+\item \textbf{Rules:} 2 piles $(a,b)\ge(0,0)$. Remove $d>0$ from ONE pile OR remove the SAME $d>0$ from BOTH piles. Geometric equivalent: Chess Queen at $(a,b)$ moving West, South, or Southwest toward terminal $(0,0)$.
+\item \textbf{Golden Ratio Identities:} $\varphi = \frac{1+\sqrt{5}}{2} \approx 1.6180339887$, $\frac{1}{\varphi}+\frac{1}{\varphi^2}=1$, $\varphi^2=\varphi+1$, $1+\frac{1}{\varphi}=\varphi$, $\varphi=[1;1,1,\dots]=\sqrt{1+\sqrt{1+\dots}}$, Binet $F(n)=\frac{\varphi^n - (-\varphi)^{-n}}{\sqrt{5}}$.
+\item \textbf{Exact Losing ($P$) Pairs $(a_k, b_k)$ ($0\le a_k\le b_k$, $k\ge 0$):}
+  $$a_k = \lfloor k\varphi \rfloor = \lfloor b_k\varphi \rfloor - b_k = \left\lfloor \frac{k + \lfloor\sqrt{5k^2}\rfloor}{2} \right\rfloor,$$
+  $$b_k = \lfloor k\varphi^2 \rfloor = \lceil a_k\varphi \rceil = a_k + k.$$
+  First 10 pairs: $(0,0)$, $(1,2)$, $(3,5)$, $(4,7)$, $(6,10)$, $(8,13)$, $(9,15)$, $(11,18)$, $(12,20)$, $(14,23)$.
+\item \textbf{Recursive $\operatorname{mex}$ Construction:} $a_0=b_0=0$; for $k\ge 1$:
+  $a_k = \operatorname{mex}\{a_0,\dots,a_{k-1}, b_0,\dots,b_{k-1}\},\; b_k = a_k + k$.
+\item \textbf{Beatty's Theorem (Partition Property):} Because $\varphi$ is irrational and $\frac{1}{\varphi}+\frac{1}{\varphi^2}=1$, $\{a_k : k\ge 1\}$ and $\{b_k : k\ge 1\}$ are \textbf{disjoint} and their union is ALL positive integers $\mathbb{Z}_{>0}$.
+  \emph{Consequence:} In the 2D grid, \textbf{EVERY row and EVERY column contains EXACTLY ONE losing cell} (symmetric: both $(a_k,b_k)$ and $(b_k,a_k)$ lose; all losing cells lie on two rays $y\approx\varphi x$ and $y\approx x/\varphi$).
+\item \textbf{O(1) Test Without Floating-Point Error:} Sort $a\le b$, set $k=b-a$, test $a = a_k$ using exact \texttt{\_\_int128} integer sqrt (\textbf{NEVER} use \texttt{double}/\texttt{long double} for $a,b \le 10^{18}$!).
+\item \textbf{Finding a Winning Move from $(a,b)$ ($a\le b$, not losing):}
+  (1) \emph{Diagonal:} $k=b-a$; if $a_k < a$, move $(a,b)\to(a_k, b_k)$.
+  (2) \emph{Reduce $b$:} find the unique losing cell in row $a$ (either $(a, b_j)$ if $a=a_j$, or $(a, a_j)$ if $a=b_j$); if its second coordinate $< b$, move to it.
+\item \textbf{2D Rectangle Counting Query $(0,0,X,Y)$:} Since $a_k, b_k$ are strictly increasing, binary search max $k$ for $(a_k\le X \land b_k\le Y)$ plus max $k$ for $(b_k\le X \land a_k\le Y)$, minus 1 for $(0,0)$ if counted twice.
+\item \textbf{Odd $N$-Pile Wythoff (e.g.\ 3 Piles) = Normal Nim!}
+  Move: take $d>0$ from 1 pile OR same $d>0$ from \textbf{ALL $N$ piles} ($N$ odd). \textbf{Result:} Identical to Normal Nim ($\bigoplus a_i = 0$ loses)!
+  \emph{3-Line Proof:} Let bit $j$ be the lowest set bit of $d>0$. Subtracting $d$ from any pile has zero borrow from bits $<j$, so it ALWAYS flips bit $j$ of every pile. Since $N$ is ODD, flipping bit $j$ in all $N$ piles flips bit $j$ of their XOR sum! Thus all-pile subtraction can never map $\text{XOR}=0 \to \text{XOR}=0$, while Normal Nim already supplies winning moves from every $\text{XOR}\neq 0$.
+\item \textbf{Generalizations Note:} Removing equal amounts from a \emph{subset} of piles (e.g.\ dividing $N$ by a power of a squarefree number) has no general closed form $\to$ use DP for small constraints.
+\end{itemize}
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize, numbers=none, frame=single, xleftmargin=2pt, xrightmargin=2pt]
+ll isqrt128(__int128 x) {
+  if (x <= 0) return 0;
+  __int128 r = (ll)sqrtl((long double)x);
+  if (r <= 0) r = 1;
+  r = (r + x / r) / 2; r = (r + x / r) / 2;
+  while ((r + 1) * (r + 1) <= x) r++;
+  while (r * r > x) r--; return (ll)r;
+}
+pair<ll,ll> wythoff_kth(ll k) { // exact k <= 1e18
+  ll a = (k + isqrt128((__int128)5 * k * k)) / 2;
+  return {a, a + k};
+}
+bool is_wythoff_losing(ll a, ll b) {
+  if (a > b) swap(a, b);
+  return a == wythoff_kth(b - a).first;
+}
+\end{lstlisting}
+\end{minipage}
+
+% ----------------------------------------------------------------------------
+\subsubsection*{10. Hackenbush \& Partisan Games (Surreal Numbers)}
+% ----------------------------------------------------------------------------
+\begin{itemize}[leftmargin=1.1em, itemsep=1pt, topsep=2pt, parsep=0pt]
+\item \textbf{Green Hackenbush (Impartial, Normal Play):} Undirected multigraph attached to $\ge 1$ ``ground'' vertices. Cut any edge; any component disconnected from ground falls away.
+  \begin{itemize}[leftmargin=1em, itemsep=0pt, topsep=0pt]
+  \item \emph{Colon Principle (Trees \& Bridges):} Attaching subgraph $H$ via a single bridge edge yields branch SG $= G(H) + 1$. Branches meeting at $u$ combine via XOR:
+    $$G(u) = \bigoplus_{\text{ch} \in \text{children}(u)} (1 + G(\text{ch})).$$
+  \item \emph{Fusion Principle (General Graphs / Cycles):} Any 2-edge-connected component (cycle / parallel edges) contracts to a single vertex without changing SG; each contracted cycle edge becomes a self-loop ($G=1$), so a 2-ECC with $E$ edges contributes $E \bmod 2$ via XOR.
+  \item \emph{Single-Pass Tarjan DFS Tricks \& Traps:} Merge all ground nodes into \texttt{root}. Skip ONLY the first occurrence of parent \texttt{pre} so parallel edges act as back-edges. \textbf{Self-Loop Trap:} NEVER XOR self-loops globally at root --- push $(u,u)$ ONCE into \texttt{g[u]} so it is included BEFORE any ancestor bridge's $+1$, and ignored if $u$ is disconnected from ground! (Verified on SPOJ 1477, IPSC 2003 G.)
+  \end{itemize}
+\item \textbf{Red-Blue / Red-Black Hackenbush on Trees (Partisan --- CodeChef GERALD08):}
+  Rooted tree (ground = root 1). Edges colored Black/Blue/Left ($0$) or White/Red/Right ($1$). Left cuts ONLY Black edges; Right cuts ONLY White edges; disconnected subtrees fall away. Normal play.
+  \begin{itemize}[leftmargin=1em, itemsep=0pt, topsep=0pt]
+  \item \emph{Surreal Numbers (Dyadic Rationals $a/2^k$):}
+    $V > 0 \implies$ \textbf{Left} wins regardless of who starts;
+    $V < 0 \implies$ \textbf{Right} wins regardless of who starts;
+    $V = 0 \implies$ \textbf{Second} player to move wins (if Left chooses turn order, pick Right first so Left wins!).
+  \item \emph{Combining Independent Branches:} \textbf{ADDITION ($+$)}, \textbf{NOT} XOR!
+  \item \emph{Edge Principle (Ordinal Sum):} Subtree value $V$ attached to parent by:
+    \begin{itemize}[leftmargin=0.9em, itemsep=0pt, topsep=0pt]
+    \item \textbf{Black (Left, 0) edge:} smallest integer $p \ge 1$ with $V + p > 1 \implies V' = \dfrac{V + p}{2^{p-1}}$.
+    \item \textbf{White (Right, 1) edge:} smallest integer $p \ge 1$ with $V - p < -1 \implies V' = \dfrac{V - p}{2^{p-1}}$.
+    \end{itemize}
+  \item \emph{Sparse Dyadic Struct \& Small-to-Large ($O(N\log^2 N)$):} Store $V = \text{val} + \sum_{k\in\text{frac}} 2^{k+w}$ with $\text{val}=\lfloor V\rfloor$ and all $k+w < 0$ (so fractional part $\in [0,1)$). Sign check: $V>0 \iff \text{val}>0 \lor (\text{val}=0 \land \text{frac}\neq\emptyset)$; $V<0 \iff \text{val}<0$; $V=0 \iff \text{val}=0 \land \text{frac}=\emptyset$. Dividing by $2^x$ shifts $x$ low bits of \texttt{val} into \texttt{frac} and sets \texttt{w -= x}.
+  \end{itemize}
+\item \textbf{Runnable C++ Templates in \texttt{Game\_Theory/}:}
+  \begin{itemize}[leftmargin=1em, itemsep=0pt, topsep=0pt]
+  \item \texttt{Game\_Theory\_Coin\_Turning.cpp} --- 1D/2D/3D Coin Turning, Tartan move reconstruction, 64-bit \texttt{Nim\_Mul}.
+  \item \texttt{Game\_Theory\_Green\_Hackenbush\_Tree.cpp} --- $O(N)$ Colon Principle on trees.
+  \item \texttt{Game\_Theory\_Green\_Hackenbush\_Graph.cpp} --- $O(N+M)$ single-pass Tarjan Colon + Fusion on multigraphs.
+  \item \texttt{Game\_Theory\_RedBlack\_Hackenbush\_Tree.cpp} --- $O(N\log^2 N)$ Partisan Hackenbush via Surreal Numbers.
+  \item \texttt{Game\_Theory\_Retrograde\_Graph.cpp} --- $O(V+E)$ iterative Kahn-BFS Retrograde Analysis for cyclic graphs (Win/Lose/Draw + exact Remoteness \texttt{dist[u]}).
+  \end{itemize}
+\end{itemize}
+
+\end{multicols}
+}

@@ -1,0 +1,827 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Segoe UI}
+\setmonofont{Consolas}
+\usepackage[left=0.6in,right=0.6in,top=0.8in,bottom=0.6in]{geometry}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\usepackage{hyperref}
+\usepackage{needspace}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    pdftitle={CP Reference Document}
+}
+
+\lstset{
+    language=C++,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue}\bfseries,
+    commentstyle=\color{green!50!black},
+    stringstyle=\color{red},
+    breaklines=true,
+    breakatwhitespace=true,
+    tabsize=4,
+    numbers=left,
+    numberstyle=\tiny,
+    frame=single,
+    showstringspaces=false,
+    extendedchars=true
+}
+
+\pagestyle{fancy}
+\fancyhead[L]{Team Reference Document}
+\fancyhead[R]{\thepage}
+\fancyfoot{}
+
+\begin{document}
+\tableofcontents
+\pagebreak
+\section{Combinatorics}
+\needspace{15\baselineskip}
+\subsection{1-nCr init.cpp}
+\lstinputlisting{temp_build/sec0_file0.txt}
+\needspace{15\baselineskip}
+\subsection{2-Stars and Bars (Lower and Upper).cpp}
+\lstinputlisting{temp_build/sec0_file1.txt}
+\needspace{15\baselineskip}
+\subsection{3-lucas\_theorem.cpp}
+\lstinputlisting{temp_build/sec0_file2.txt}
+\needspace{15\baselineskip}
+\subsection{4-countbit.cpp}
+\lstinputlisting{temp_build/sec0_file3.txt}
+\needspace{15\baselineskip}
+\subsection{5-catalan.cpp}
+\lstinputlisting{temp_build/sec0_file4.txt}
+\needspace{15\baselineskip}
+\subsection{7-integer\_partitions.cpp}
+\lstinputlisting{temp_build/sec0_file5.txt}
+\needspace{15\baselineskip}
+\subsection{8-derangements\_stirling.cpp}
+\lstinputlisting{temp_build/sec0_file6.txt}
+\needspace{15\baselineskip}
+\subsection{9-Generalized Lucas.cpp}
+\lstinputlisting{temp_build/sec0_file7.txt}
+\section{DP}
+\needspace{15\baselineskip}
+\subsection{Add\_Remove\_DP.cpp}
+\lstinputlisting{temp_build/sec1_file8.txt}
+\needspace{15\baselineskip}
+\subsection{Bitset\_Knapsack.cpp}
+\lstinputlisting{temp_build/sec1_file9.txt}
+\needspace{15\baselineskip}
+\subsection{Bounded\_Knapsack\_Binary\_Dec.cpp}
+\lstinputlisting{temp_build/sec1_file10.txt}
+\needspace{15\baselineskip}
+\subsection{Broken\_Profile\_DP.cpp}
+\lstinputlisting{temp_build/sec1_file11.txt}
+\needspace{15\baselineskip}
+\subsection{CHT.cpp}
+\lstinputlisting{temp_build/sec1_file12.txt}
+\needspace{15\baselineskip}
+\subsection{LiChao.cpp}
+\lstinputlisting{temp_build/sec1_file13.txt}
+\needspace{15\baselineskip}
+\subsection{LiChao\_Rollback.cpp}
+\lstinputlisting{temp_build/sec1_file14.txt}
+\needspace{15\baselineskip}
+\subsection{Min\_Elements\_To\_Sum.cpp}
+\lstinputlisting{temp_build/sec1_file15.txt}
+\needspace{15\baselineskip}
+\subsection{SOS\_DP.cpp}
+\lstinputlisting{temp_build/sec1_file16.txt}
+\needspace{15\baselineskip}
+\subsection{Tree\_DP\_Knapsack.cpp}
+\lstinputlisting{temp_build/sec1_file17.txt}
+\needspace{15\baselineskip}
+\subsection{Tree\_DP\_Reroot.cpp}
+\lstinputlisting{temp_build/sec1_file18.txt}
+\needspace{15\baselineskip}
+\subsection{Tree\_DP\_Reroot\_Pref\_Suff.cpp}
+\lstinputlisting{temp_build/sec1_file19.txt}
+\needspace{15\baselineskip}
+\subsection{Tree\_DP\_Standard.cpp}
+\lstinputlisting{temp_build/sec1_file20.txt}
+\section{Data Structures}
+\needspace{15\baselineskip}
+\subsection{3D Mo's AKA Mo's Algorithm with Updates.cpp}
+\lstinputlisting{temp_build/sec2_file21.txt}
+\needspace{15\baselineskip}
+\subsection{Disjoint\_Sparse\_Table.cpp}
+\lstinputlisting{temp_build/sec2_file22.txt}
+\needspace{15\baselineskip}
+\subsection{Dynamic Segment Tree (Index based).cpp}
+\lstinputlisting{temp_build/sec2_file23.txt}
+\needspace{15\baselineskip}
+\subsection{Dynamic Segment Tree with Lazy (General Update, Index Based).cpp}
+\lstinputlisting{temp_build/sec2_file24.txt}
+\needspace{15\baselineskip}
+\subsection{Dynamic Segment Tree with Lazy (General Updates).cpp}
+\lstinputlisting{temp_build/sec2_file25.txt}
+\needspace{15\baselineskip}
+\subsection{Dynamic Segment Tree with Lazy (addition only , Index Based).cpp}
+\lstinputlisting{temp_build/sec2_file26.txt}
+\needspace{15\baselineskip}
+\subsection{Dynamic Segment Tree with Lazy (addition update only).cpp}
+\lstinputlisting{temp_build/sec2_file27.txt}
+\needspace{15\baselineskip}
+\subsection{Dynamic Segment Tree.cpp}
+\lstinputlisting{temp_build/sec2_file28.txt}
+\needspace{15\baselineskip}
+\subsection{Iterative\_Segment\_Tree.cpp}
+\lstinputlisting{temp_build/sec2_file29.txt}
+\needspace{15\baselineskip}
+\subsection{LazySegmentTree.cpp}
+\lstinputlisting{temp_build/sec2_file30.txt}
+\needspace{15\baselineskip}
+\subsection{MergeSortTree with Fractional Cascading.cpp}
+\lstinputlisting{temp_build/sec2_file31.txt}
+\needspace{15\baselineskip}
+\subsection{MergeSortTree.cpp}
+\lstinputlisting{temp_build/sec2_file32.txt}
+\needspace{15\baselineskip}
+\subsection{Mo algo.cpp}
+\lstinputlisting{temp_build/sec2_file33.txt}
+\needspace{15\baselineskip}
+\subsection{Mo's with DSU AKA Rollback Mo.cpp}
+\lstinputlisting{temp_build/sec2_file34.txt}
+\needspace{15\baselineskip}
+\subsection{Mo\_with\_hilbret.cpp}
+\lstinputlisting{temp_build/sec2_file35.txt}
+\needspace{15\baselineskip}
+\subsection{Ordered set.cpp}
+\lstinputlisting{temp_build/sec2_file36.txt}
+\needspace{15\baselineskip}
+\subsection{Persistent Dynamic SegmentTree (Index Based).cpp}
+\lstinputlisting{temp_build/sec2_file37.txt}
+\needspace{15\baselineskip}
+\subsection{Persistent Dynamic SegmentTree.cpp}
+\lstinputlisting{temp_build/sec2_file38.txt}
+\needspace{15\baselineskip}
+\subsection{Persistent Segment Tree (Index Based).cpp}
+\lstinputlisting{temp_build/sec2_file39.txt}
+\needspace{15\baselineskip}
+\subsection{Persistent Segment Tree.cpp}
+\lstinputlisting{temp_build/sec2_file40.txt}
+\needspace{15\baselineskip}
+\subsection{Persistent with Lazy (General Update).cpp}
+\lstinputlisting{temp_build/sec2_file41.txt}
+\needspace{15\baselineskip}
+\subsection{Persistent with Lazy (General Updates, Index Based).cpp}
+\lstinputlisting{temp_build/sec2_file42.txt}
+\needspace{15\baselineskip}
+\subsection{Persistent with lazy (addition only , Index Based).cpp}
+\lstinputlisting{temp_build/sec2_file43.txt}
+\needspace{15\baselineskip}
+\subsection{Persistent with lazy (addition only).cpp}
+\lstinputlisting{temp_build/sec2_file44.txt}
+\needspace{15\baselineskip}
+\subsection{Persistent\_Range\_Update\_Point\_Query.cpp}
+\lstinputlisting{temp_build/sec2_file45.txt}
+\needspace{15\baselineskip}
+\subsection{Rollback\_Segment\_Tree.cpp}
+\lstinputlisting{temp_build/sec2_file46.txt}
+\needspace{15\baselineskip}
+\subsection{SQRT Dec.cpp}
+\lstinputlisting{temp_build/sec2_file47.txt}
+\needspace{15\baselineskip}
+\subsection{SQRT Deccomposition.cpp}
+\lstinputlisting{temp_build/sec2_file48.txt}
+\needspace{15\baselineskip}
+\subsection{SQRT with Lazy.cpp}
+\lstinputlisting{temp_build/sec2_file49.txt}
+\needspace{15\baselineskip}
+\subsection{Segment Tree 2D with update.cpp}
+\lstinputlisting{temp_build/sec2_file50.txt}
+\needspace{15\baselineskip}
+\subsection{Segment Tree 2D.cpp}
+\lstinputlisting{temp_build/sec2_file51.txt}
+\needspace{15\baselineskip}
+\subsection{Segment Tree of Li-Chao Tree (2D Range CHT - Online).cpp}
+\lstinputlisting{temp_build/sec2_file52.txt}
+\needspace{15\baselineskip}
+\subsection{SegmentTree.cpp}
+\lstinputlisting{temp_build/sec2_file53.txt}
+\needspace{15\baselineskip}
+\subsection{Sparse\_Table\_2D\_Squares.cpp}
+\lstinputlisting{temp_build/sec2_file54.txt}
+\needspace{15\baselineskip}
+\subsection{Sparsetable 2D.cpp}
+\lstinputlisting{temp_build/sec2_file55.txt}
+\needspace{15\baselineskip}
+\subsection{Sparsetable.cpp}
+\lstinputlisting{temp_build/sec2_file56.txt}
+\needspace{15\baselineskip}
+\subsection{XorBasis Segtree.cpp}
+\lstinputlisting{temp_build/sec2_file57.txt}
+\section{Data Structures Black Boxes}
+\needspace{15\baselineskip}
+\subsection{BIT 2D.cpp}
+\lstinputlisting{temp_build/sec3_file58.txt}
+\needspace{15\baselineskip}
+\subsection{BIT 2d with update.cpp}
+\lstinputlisting{temp_build/sec3_file59.txt}
+\needspace{15\baselineskip}
+\subsection{BIT as ordered multiset.cpp}
+\lstinputlisting{temp_build/sec3_file60.txt}
+\needspace{15\baselineskip}
+\subsection{BIT of Dynamic segmant tree.cpp}
+\lstinputlisting{temp_build/sec3_file61.txt}
+\needspace{15\baselineskip}
+\subsection{BIT range update.cpp}
+\lstinputlisting{temp_build/sec3_file62.txt}
+\needspace{15\baselineskip}
+\subsection{BIT.cpp}
+\lstinputlisting{temp_build/sec3_file63.txt}
+\needspace{15\baselineskip}
+\subsection{BIT\_Max.cpp}
+\lstinputlisting{temp_build/sec3_file64.txt}
+\needspace{15\baselineskip}
+\subsection{BigInt.cpp}
+\lstinputlisting{temp_build/sec3_file65.txt}
+\needspace{15\baselineskip}
+\subsection{BigInt2.cpp}
+\lstinputlisting{temp_build/sec3_file66.txt}
+\needspace{15\baselineskip}
+\subsection{Iterative SegmentTree update point range query.cpp}
+\lstinputlisting{temp_build/sec3_file67.txt}
+\needspace{15\baselineskip}
+\subsection{LCT Light.cpp}
+\lstinputlisting{temp_build/sec3_file68.txt}
+\needspace{15\baselineskip}
+\subsection{LCT Track bridges.cpp}
+\lstinputlisting{temp_build/sec3_file69.txt}
+\needspace{15\baselineskip}
+\subsection{LCT Ultimate.cpp}
+\lstinputlisting{temp_build/sec3_file70.txt}
+\needspace{15\baselineskip}
+\subsection{MonotonicQueue.cpp}
+\lstinputlisting{temp_build/sec3_file71.txt}
+\needspace{15\baselineskip}
+\subsection{Treap.cpp}
+\lstinputlisting{temp_build/sec3_file72.txt}
+\needspace{15\baselineskip}
+\subsection{Wavelet Tree.cpp}
+\lstinputlisting{temp_build/sec3_file73.txt}
+\needspace{15\baselineskip}
+\subsection{Xor Segment Tree MIN-MAX.cpp}
+\lstinputlisting{temp_build/sec3_file74.txt}
+\needspace{15\baselineskip}
+\subsection{Xor Segment Tree.cpp}
+\lstinputlisting{temp_build/sec3_file75.txt}
+\section{GEO}
+\needspace{15\baselineskip}
+\subsection{01-init.cpp}
+\lstinputlisting{temp_build/sec4_file76.txt}
+\needspace{15\baselineskip}
+\subsection{02-dot product.cpp}
+\lstinputlisting{temp_build/sec4_file77.txt}
+\needspace{15\baselineskip}
+\subsection{03-cross product.cpp}
+\lstinputlisting{temp_build/sec4_file78.txt}
+\needspace{15\baselineskip}
+\subsection{04-collinear.cpp}
+\lstinputlisting{temp_build/sec4_file79.txt}
+\needspace{15\baselineskip}
+\subsection{05-perpendicular.cpp}
+\lstinputlisting{temp_build/sec4_file80.txt}
+\needspace{15\baselineskip}
+\subsection{06-angles.cpp}
+\lstinputlisting{temp_build/sec4_file81.txt}
+\needspace{15\baselineskip}
+\subsection{07-polarSort.cpp}
+\lstinputlisting{temp_build/sec4_file82.txt}
+\needspace{15\baselineskip}
+\subsection{08-transformations.cpp}
+\lstinputlisting{temp_build/sec4_file83.txt}
+\needspace{15\baselineskip}
+\subsection{09-Line.cpp}
+\lstinputlisting{temp_build/sec4_file84.txt}
+\needspace{15\baselineskip}
+\subsection{10-segments.cpp}
+\lstinputlisting{temp_build/sec4_file85.txt}
+\needspace{15\baselineskip}
+\subsection{11-polygons.cpp}
+\lstinputlisting{temp_build/sec4_file86.txt}
+\needspace{15\baselineskip}
+\subsection{12-polygon cut.cpp}
+\lstinputlisting{temp_build/sec4_file87.txt}
+\needspace{15\baselineskip}
+\subsection{13-circles.cpp}
+\lstinputlisting{temp_build/sec4_file88.txt}
+\needspace{15\baselineskip}
+\subsection{14-maximum diamter in polygon.cpp}
+\lstinputlisting{temp_build/sec4_file89.txt}
+\needspace{15\baselineskip}
+\subsection{15-convexHull.cpp}
+\lstinputlisting{temp_build/sec4_file90.txt}
+\needspace{15\baselineskip}
+\subsection{16-closest pair.cpp}
+\lstinputlisting{temp_build/sec4_file91.txt}
+\needspace{15\baselineskip}
+\subsection{17-rect union area.cpp}
+\lstinputlisting{temp_build/sec4_file92.txt}
+\needspace{15\baselineskip}
+\subsection{18-mec.cpp}
+\lstinputlisting{temp_build/sec4_file93.txt}
+\needspace{15\baselineskip}
+\subsection{20-point in polygon query.cpp}
+\lstinputlisting{temp_build/sec4_file94.txt}
+\needspace{15\baselineskip}
+\subsection{21-spherical dist.cpp}
+\lstinputlisting{temp_build/sec4_file95.txt}
+\needspace{15\baselineskip}
+\subsection{22-tetrahedron volume(pyramid).cpp}
+\lstinputlisting{temp_build/sec4_file96.txt}
+\needspace{15\baselineskip}
+\subsection{23-geometry 3d.cpp}
+\lstinputlisting{temp_build/sec4_file97.txt}
+\needspace{15\baselineskip}
+\subsection{23-geometry\_3d.cpp}
+\lstinputlisting{temp_build/sec4_file98.txt}
+\needspace{15\baselineskip}
+\subsection{24-voronoi.cpp}
+\lstinputlisting{temp_build/sec4_file99.txt}
+\needspace{15\baselineskip}
+\subsection{25-Manhattan Chebyshev.cpp}
+\lstinputlisting{temp_build/sec4_file100.txt}
+\section{Game Theory}
+\needspace{15\baselineskip}
+\subsection{Game Theory Reference}
+\input{Game_Theory/Game_Theory_Reference.tex}
+\needspace{15\baselineskip}
+\subsection{Game\_Theory\_Coin\_Turning.cpp}
+\lstinputlisting{temp_build/sec5_file101.txt}
+\needspace{15\baselineskip}
+\subsection{Game\_Theory\_Green\_Hackenbush\_Graph.cpp}
+\lstinputlisting{temp_build/sec5_file102.txt}
+\needspace{15\baselineskip}
+\subsection{Game\_Theory\_Green\_Hackenbush\_Tree.cpp}
+\lstinputlisting{temp_build/sec5_file103.txt}
+\needspace{15\baselineskip}
+\subsection{Game\_Theory\_RedBlack\_Hackenbush\_Tree.cpp}
+\lstinputlisting{temp_build/sec5_file104.txt}
+\needspace{15\baselineskip}
+\subsection{Game\_Theory\_Retrograde\_Graph.cpp}
+\lstinputlisting{temp_build/sec5_file105.txt}
+\section{Graph}
+\needspace{15\baselineskip}
+\subsection{Bellman\_Ford.cpp}
+\lstinputlisting{temp_build/sec6_file106.txt}
+\needspace{15\baselineskip}
+\subsection{Bipartite\_Odd\_Cycle.cpp}
+\lstinputlisting{temp_build/sec6_file107.txt}
+\needspace{15\baselineskip}
+\subsection{Bridges\_Articulation.cpp}
+\lstinputlisting{temp_build/sec6_file108.txt}
+\needspace{15\baselineskip}
+\subsection{DSU.cpp}
+\lstinputlisting{temp_build/sec6_file109.txt}
+\needspace{15\baselineskip}
+\subsection{DSU\_Bipartite.cpp}
+\lstinputlisting{temp_build/sec6_file110.txt}
+\needspace{15\baselineskip}
+\subsection{DSU\_Persistent.cpp}
+\lstinputlisting{temp_build/sec6_file111.txt}
+\needspace{15\baselineskip}
+\subsection{DSU\_Rollback.cpp}
+\lstinputlisting{temp_build/sec6_file112.txt}
+\needspace{15\baselineskip}
+\subsection{Dominator\_Tree.cpp}
+\lstinputlisting{temp_build/sec6_file113.txt}
+\needspace{15\baselineskip}
+\subsection{Dominator\_Tree\_Draft.cpp}
+\lstinputlisting{temp_build/sec6_file114.txt}
+\needspace{15\baselineskip}
+\subsection{Edge\_Classification.cpp}
+\lstinputlisting{temp_build/sec6_file115.txt}
+\needspace{15\baselineskip}
+\subsection{Euler\_Path.cpp}
+\lstinputlisting{temp_build/sec6_file116.txt}
+\needspace{15\baselineskip}
+\subsection{Finding a negative cycle in the graph.cpp}
+\lstinputlisting{temp_build/sec6_file117.txt}
+\needspace{15\baselineskip}
+\subsection{Flows\_Dinic.cpp}
+\lstinputlisting{temp_build/sec6_file118.txt}
+\needspace{15\baselineskip}
+\subsection{Flows\_Hopcroft\_Karp.cpp}
+\lstinputlisting{temp_build/sec6_file119.txt}
+\needspace{15\baselineskip}
+\subsection{Flows\_Hungarian.cpp}
+\lstinputlisting{temp_build/sec6_file120.txt}
+\needspace{15\baselineskip}
+\subsection{Flows\_Kuhn.cpp}
+\lstinputlisting{temp_build/sec6_file121.txt}
+\needspace{15\baselineskip}
+\subsection{Flows\_MCMF.cpp}
+\lstinputlisting{temp_build/sec6_file122.txt}
+\needspace{15\baselineskip}
+\subsection{Floyd\_Warshall.cpp}
+\lstinputlisting{temp_build/sec6_file123.txt}
+\needspace{15\baselineskip}
+\subsection{Kruskal\_MST.cpp}
+\lstinputlisting{temp_build/sec6_file124.txt}
+\needspace{15\baselineskip}
+\subsection{Kth\_Shortest\_Path.cpp}
+\lstinputlisting{temp_build/sec6_file125.txt}
+\needspace{15\baselineskip}
+\subsection{Online\_Bridges.cpp}
+\lstinputlisting{temp_build/sec6_file126.txt}
+\needspace{15\baselineskip}
+\subsection{Second\_MST.cpp}
+\lstinputlisting{temp_build/sec6_file127.txt}
+\needspace{15\baselineskip}
+\subsection{Second\_MST\_Naive.cpp}
+\lstinputlisting{temp_build/sec6_file128.txt}
+\needspace{15\baselineskip}
+\subsection{Shortest\_Cycle.cpp}
+\lstinputlisting{temp_build/sec6_file129.txt}
+\needspace{15\baselineskip}
+\subsection{Tarjan\_SCC.cpp}
+\lstinputlisting{temp_build/sec6_file130.txt}
+\needspace{15\baselineskip}
+\subsection{Topological\_Sort.cpp}
+\lstinputlisting{temp_build/sec6_file131.txt}
+\needspace{15\baselineskip}
+\subsection{Two\_SAT.cpp}
+\lstinputlisting{temp_build/sec6_file132.txt}
+\section{Misc}
+\needspace{15\baselineskip}
+\subsection{1-permutation\_rank.cpp}
+\lstinputlisting{temp_build/sec7_file133.txt}
+\needspace{15\baselineskip}
+\subsection{Shift,Rev O(1).cpp}
+\lstinputlisting{temp_build/sec7_file134.txt}
+\section{Number theory}
+\needspace{15\baselineskip}
+\subsection{04-fibonacci\_pisano.cpp}
+\lstinputlisting{temp_build/sec8_file135.txt}
+\needspace{15\baselineskip}
+\subsection{1-linear sieve.cpp}
+\lstinputlisting{temp_build/sec8_file136.txt}
+\needspace{15\baselineskip}
+\subsection{10-floor\_sum.cpp}
+\lstinputlisting{temp_build/sec8_file137.txt}
+\needspace{15\baselineskip}
+\subsection{11-factorize large numbers.cpp}
+\lstinputlisting{temp_build/sec8_file138.txt}
+\needspace{15\baselineskip}
+\subsection{12-discrete\_root.cpp}
+\lstinputlisting{temp_build/sec8_file139.txt}
+\needspace{15\baselineskip}
+\subsection{13-power\_tower.cpp}
+\lstinputlisting{temp_build/sec8_file140.txt}
+\needspace{15\baselineskip}
+\subsection{14-stern\_brocot.cpp}
+\lstinputlisting{temp_build/sec8_file141.txt}
+\needspace{15\baselineskip}
+\subsection{15-min25\_sieve.cpp}
+\lstinputlisting{temp_build/sec8_file142.txt}
+\needspace{15\baselineskip}
+\subsection{16-fast\_sieve\_up\_1e9.cpp}
+\lstinputlisting{temp_build/sec8_file143.txt}
+\needspace{15\baselineskip}
+\subsection{17-Legendres\_formula.cpp}
+\lstinputlisting{temp_build/sec8_file144.txt}
+\needspace{15\baselineskip}
+\subsection{18-rationals\_roots.cpp}
+\lstinputlisting{temp_build/sec8_file145.txt}
+\needspace{15\baselineskip}
+\subsection{19-sumOfSumOfDivisors.cpp}
+\lstinputlisting{temp_build/sec8_file146.txt}
+\needspace{15\baselineskip}
+\subsection{2-Miller Rabin primalityTest.cpp}
+\lstinputlisting{temp_build/sec8_file147.txt}
+\needspace{15\baselineskip}
+\subsection{20-pell\_equation.cpp}
+\lstinputlisting{temp_build/sec8_file148.txt}
+\needspace{15\baselineskip}
+\subsection{21-fibonacci\_lcm.cpp}
+\lstinputlisting{temp_build/sec8_file149.txt}
+\needspace{15\baselineskip}
+\subsection{3-prime counting.cpp}
+\lstinputlisting{temp_build/sec8_file150.txt}
+\needspace{15\baselineskip}
+\subsection{4-LDE.cpp}
+\lstinputlisting{temp_build/sec8_file151.txt}
+\needspace{15\baselineskip}
+\subsection{5-LDEWithLimit.cpp}
+\lstinputlisting{temp_build/sec8_file152.txt}
+\needspace{15\baselineskip}
+\subsection{6-Mobius .cpp}
+\lstinputlisting{temp_build/sec8_file153.txt}
+\needspace{15\baselineskip}
+\subsection{7-Mobius LCM.cpp}
+\lstinputlisting{temp_build/sec8_file154.txt}
+\needspace{15\baselineskip}
+\subsection{8-Phi.cpp}
+\lstinputlisting{temp_build/sec8_file155.txt}
+\needspace{15\baselineskip}
+\subsection{9-floor sum with negative.cpp}
+\lstinputlisting{temp_build/sec8_file156.txt}
+\section{Strings}
+\needspace{15\baselineskip}
+\subsection{LCP.cpp}
+\lstinputlisting{temp_build/sec9_file157.txt}
+\needspace{15\baselineskip}
+\subsection{Suffix\_Array.cpp}
+\lstinputlisting{temp_build/sec9_file158.txt}
+\needspace{15\baselineskip}
+\subsection{Suffix\_Array\_Int.cpp}
+\lstinputlisting{temp_build/sec9_file159.txt}
+\needspace{15\baselineskip}
+\subsection{Suffix\_Array\_Multi\_String.cpp}
+\lstinputlisting{temp_build/sec9_file160.txt}
+\needspace{15\baselineskip}
+\subsection{Suffix\_Array\_not\_me.cpp}
+\lstinputlisting{temp_build/sec9_file161.txt}
+\needspace{15\baselineskip}
+\subsection{Suffix\_Automaton.cpp}
+\lstinputlisting{temp_build/sec9_file162.txt}
+\needspace{15\baselineskip}
+\subsection{Suffix\_Automaton\_not\_me.cpp}
+\lstinputlisting{temp_build/sec9_file163.txt}
+\needspace{15\baselineskip}
+\subsection{AhoCorasick (for large alphabet).cpp}
+\lstinputlisting{temp_build/sec9_file164.txt}
+\needspace{15\baselineskip}
+\subsection{AhoCorasick.cpp}
+\lstinputlisting{temp_build/sec9_file165.txt}
+\needspace{15\baselineskip}
+\subsection{AhoCorasick\_LOL.cpp}
+\lstinputlisting{temp_build/sec9_file166.txt}
+\needspace{15\baselineskip}
+\subsection{Hashing Tree Unrooted (Isomerphism).cpp}
+\lstinputlisting{temp_build/sec9_file167.txt}
+\needspace{15\baselineskip}
+\subsection{Hashing.cpp}
+\lstinputlisting{temp_build/sec9_file168.txt}
+\needspace{15\baselineskip}
+\subsection{Hashing\_2D.cpp}
+\lstinputlisting{temp_build/sec9_file169.txt}
+\needspace{15\baselineskip}
+\subsection{Hashing\_AntiCollision.cpp}
+\lstinputlisting{temp_build/sec9_file170.txt}
+\needspace{15\baselineskip}
+\subsection{Hashing\_LazySegTree.cpp}
+\lstinputlisting{temp_build/sec9_file171.txt}
+\needspace{15\baselineskip}
+\subsection{Tree\_Hashing.cpp}
+\lstinputlisting{temp_build/sec9_file172.txt}
+\needspace{15\baselineskip}
+\subsection{KMP.cpp}
+\lstinputlisting{temp_build/sec9_file173.txt}
+\needspace{15\baselineskip}
+\subsection{KMP\_Advanced.cpp}
+\lstinputlisting{temp_build/sec9_file174.txt}
+\needspace{15\baselineskip}
+\subsection{KMP\_Automaton.cpp}
+\lstinputlisting{temp_build/sec9_file175.txt}
+\needspace{15\baselineskip}
+\subsection{KMP\_DP.cpp}
+\lstinputlisting{temp_build/sec9_file176.txt}
+\needspace{15\baselineskip}
+\subsection{Manacher.cpp}
+\lstinputlisting{temp_build/sec9_file177.txt}
+\needspace{15\baselineskip}
+\subsection{Manacher\_Fast.cpp}
+\lstinputlisting{temp_build/sec9_file178.txt}
+\needspace{15\baselineskip}
+\subsection{Palindromic\_Tree.cpp}
+\lstinputlisting{temp_build/sec9_file179.txt}
+\needspace{15\baselineskip}
+\subsection{Range\_Palindrome\_Queries.cpp}
+\lstinputlisting{temp_build/sec9_file180.txt}
+\needspace{15\baselineskip}
+\subsection{Count Pattern Occurrences in O(P).cpp}
+\lstinputlisting{temp_build/sec9_file181.txt}
+\needspace{15\baselineskip}
+\subsection{Hashing Tree Rooted (Isomerphism).cpp}
+\lstinputlisting{temp_build/sec9_file182.txt}
+\needspace{15\baselineskip}
+\subsection{LONGEST COMMON SUBSTRING OF K STRINGS.cpp}
+\lstinputlisting{temp_build/sec9_file183.txt}
+\needspace{15\baselineskip}
+\subsection{LONGEST COMMON SUBSTRING OF TWO STRINGS.cpp}
+\lstinputlisting{temp_build/sec9_file184.txt}
+\needspace{15\baselineskip}
+\subsection{MAX PATH-PREFIX XOR.cpp}
+\lstinputlisting{temp_build/sec9_file185.txt}
+\needspace{15\baselineskip}
+\subsection{Number of different substrings.cpp}
+\lstinputlisting{temp_build/sec9_file186.txt}
+\needspace{15\baselineskip}
+\subsection{POSITION OF FIRST OCCURRENCE.cpp}
+\lstinputlisting{temp_build/sec9_file187.txt}
+\needspace{15\baselineskip}
+\subsection{Smallest Cyclic Shift (Range Queries).cpp}
+\lstinputlisting{temp_build/sec9_file188.txt}
+\needspace{15\baselineskip}
+\subsection{Smallest Cyclic Shift.cpp}
+\lstinputlisting{temp_build/sec9_file189.txt}
+\needspace{15\baselineskip}
+\subsection{weighted tree xor queries.cpp}
+\lstinputlisting{temp_build/sec9_file190.txt}
+\needspace{15\baselineskip}
+\subsection{Binary\_Trie.cpp}
+\lstinputlisting{temp_build/sec9_file191.txt}
+\needspace{15\baselineskip}
+\subsection{Binary\_Trie\_Advanced.cpp}
+\lstinputlisting{temp_build/sec9_file192.txt}
+\needspace{15\baselineskip}
+\subsection{Persistent\_Binary\_Trie.cpp}
+\lstinputlisting{temp_build/sec9_file193.txt}
+\needspace{15\baselineskip}
+\subsection{Trie.cpp}
+\lstinputlisting{temp_build/sec9_file194.txt}
+\needspace{15\baselineskip}
+\subsection{Trie\_Advanced.cpp}
+\lstinputlisting{temp_build/sec9_file195.txt}
+\needspace{15\baselineskip}
+\subsection{Z\_Algorithm.cpp}
+\lstinputlisting{temp_build/sec9_file196.txt}
+\needspace{15\baselineskip}
+\subsection{Z\_Algorithm\_Advanced.cpp}
+\lstinputlisting{temp_build/sec9_file197.txt}
+\section{Techniques}
+\needspace{15\baselineskip}
+\subsection{Base3\_Mask.cpp}
+\lstinputlisting{temp_build/sec10_file198.txt}
+\needspace{15\baselineskip}
+\subsection{Base4\_Mask.cpp}
+\lstinputlisting{temp_build/sec10_file199.txt}
+\needspace{15\baselineskip}
+\subsection{Bits\_And\_Bitmasks.cpp}
+\lstinputlisting{temp_build/sec10_file200.txt}
+\needspace{15\baselineskip}
+\subsection{Bitset\_Tricks.cpp}
+\lstinputlisting{temp_build/sec10_file201.txt}
+\needspace{15\baselineskip}
+\subsection{Convex\_Hull\_Trick\_Deque.cpp}
+\lstinputlisting{temp_build/sec10_file202.txt}
+\needspace{15\baselineskip}
+\subsection{Counting\_LIS\_Subsequences.cpp}
+\lstinputlisting{temp_build/sec10_file203.txt}
+\needspace{15\baselineskip}
+\subsection{Dynamic\_Range\_Mode.cpp}
+\lstinputlisting{temp_build/sec10_file204.txt}
+\needspace{15\baselineskip}
+\subsection{Gray\_Code.cpp}
+\lstinputlisting{temp_build/sec10_file205.txt}
+\needspace{15\baselineskip}
+\subsection{LIS\_Binary\_Search.cpp}
+\lstinputlisting{temp_build/sec10_file206.txt}
+\needspace{15\baselineskip}
+\subsection{LIS\_Segment\_Tree.cpp}
+\lstinputlisting{temp_build/sec10_file207.txt}
+\needspace{15\baselineskip}
+\subsection{Li\_Chao\_Tree.cpp}
+\lstinputlisting{temp_build/sec10_file208.txt}
+\needspace{15\baselineskip}
+\subsection{Mex\_Dynamic.cpp}
+\lstinputlisting{temp_build/sec10_file209.txt}
+\needspace{15\baselineskip}
+\subsection{Min\_Swaps\_Balanced\_Brackets.cpp}
+\lstinputlisting{temp_build/sec10_file210.txt}
+\needspace{15\baselineskip}
+\subsection{Mth\_Digit\_After\_Decimal.cpp}
+\lstinputlisting{temp_build/sec10_file211.txt}
+\needspace{15\baselineskip}
+\subsection{ND Prefix sum.cpp}
+\lstinputlisting{temp_build/sec10_file212.txt}
+\needspace{15\baselineskip}
+\subsection{Running\_Median.cpp}
+\lstinputlisting{temp_build/sec10_file213.txt}
+\needspace{15\baselineskip}
+\subsection{SQRT\_On\_Bits\_MITM.cpp}
+\lstinputlisting{temp_build/sec10_file214.txt}
+\needspace{15\baselineskip}
+\subsection{Subsets\_Xor\_Sum.cpp}
+\lstinputlisting{temp_build/sec10_file215.txt}
+\needspace{15\baselineskip}
+\subsection{Ternary\_Search.cpp}
+\lstinputlisting{temp_build/sec10_file216.txt}
+\needspace{15\baselineskip}
+\subsection{Xor\_Basis.cpp}
+\lstinputlisting{temp_build/sec10_file217.txt}
+\needspace{15\baselineskip}
+\subsection{Xor\_Basis\_Advanced.cpp}
+\lstinputlisting{temp_build/sec10_file218.txt}
+\needspace{15\baselineskip}
+\subsection{Xor\_Basis\_GetRank.cpp}
+\lstinputlisting{temp_build/sec10_file219.txt}
+\needspace{15\baselineskip}
+\subsection{Xor\_Range.cpp}
+\lstinputlisting{temp_build/sec10_file220.txt}
+\section{Trees}
+\needspace{15\baselineskip}
+\subsection{Centroid\_Decomposition.cpp}
+\lstinputlisting{temp_build/sec11_file221.txt}
+\needspace{15\baselineskip}
+\subsection{Centroid\_Decomposition\_not\_me.cpp}
+\lstinputlisting{temp_build/sec11_file222.txt}
+\needspace{15\baselineskip}
+\subsection{DSU\_On\_Tree.cpp}
+\lstinputlisting{temp_build/sec11_file223.txt}
+\needspace{15\baselineskip}
+\subsection{DSU\_on\_Tree\_Euler\_Tour.cpp}
+\lstinputlisting{temp_build/sec11_file224.txt}
+\needspace{15\baselineskip}
+\subsection{HLD\_not\_me.cpp}
+\lstinputlisting{temp_build/sec11_file225.txt}
+\needspace{15\baselineskip}
+\subsection{LCA.cpp}
+\lstinputlisting{temp_build/sec11_file226.txt}
+\needspace{15\baselineskip}
+\subsection{LCA\_O1.cpp}
+\lstinputlisting{temp_build/sec11_file227.txt}
+\needspace{15\baselineskip}
+\subsection{Mos\_On\_Trees.cpp}
+\lstinputlisting{temp_build/sec11_file228.txt}
+\needspace{15\baselineskip}
+\subsection{Mos\_On\_Trees\_Subtrees.cpp}
+\lstinputlisting{temp_build/sec11_file229.txt}
+\needspace{15\baselineskip}
+\subsection{Permutation\_Tree.cpp}
+\lstinputlisting{temp_build/sec11_file230.txt}
+\needspace{15\baselineskip}
+\subsection{Small\_To\_Large.cpp}
+\lstinputlisting{temp_build/sec11_file231.txt}
+\needspace{15\baselineskip}
+\subsection{Virtual\_Tree.cpp}
+\lstinputlisting{temp_build/sec11_file232.txt}
+\section{Zobrist}
+\needspace{15\baselineskip}
+\subsection{Composite\_Deterministic\_Hashing.cpp}
+\lstinputlisting{temp_build/sec12_file233.txt}
+\needspace{15\baselineskip}
+\subsection{K\_Appearance\_Hashing.cpp}
+\lstinputlisting{temp_build/sec12_file234.txt}
+\needspace{15\baselineskip}
+\subsection{Polynomial\_Multiset\_Hashing.cpp}
+\lstinputlisting{temp_build/sec12_file235.txt}
+\needspace{15\baselineskip}
+\subsection{Zobrist\_Hashing.cpp}
+\lstinputlisting{temp_build/sec12_file236.txt}
+\section{math}
+\needspace{15\baselineskip}
+\subsection{1-Matrix.cpp}
+\lstinputlisting{temp_build/sec13_file237.txt}
+\needspace{15\baselineskip}
+\subsection{10-NTT.cpp}
+\lstinputlisting{temp_build/sec13_file238.txt}
+\needspace{15\baselineskip}
+\subsection{11-compose.cpp}
+\lstinputlisting{temp_build/sec13_file239.txt}
+\needspace{15\baselineskip}
+\subsection{12-FFTMod.cpp}
+\lstinputlisting{temp_build/sec13_file240.txt}
+\needspace{15\baselineskip}
+\subsection{13-FWHT.cpp}
+\lstinputlisting{temp_build/sec13_file241.txt}
+\needspace{15\baselineskip}
+\subsection{14-String matching with Wild Cards.cpp}
+\lstinputlisting{temp_build/sec13_file242.txt}
+\needspace{15\baselineskip}
+\subsection{16-Exact match but multiplied with the number of chars.cpp}
+\lstinputlisting{temp_build/sec13_file243.txt}
+\needspace{15\baselineskip}
+\subsection{17-Big int Multiply..cpp}
+\lstinputlisting{temp_build/sec13_file244.txt}
+\needspace{15\baselineskip}
+\subsection{18-Bostan-Mori.cpp}
+\lstinputlisting{temp_build/sec13_file245.txt}
+\needspace{15\baselineskip}
+\subsection{2-Matrix to get Min Path.cpp}
+\lstinputlisting{temp_build/sec13_file246.txt}
+\needspace{15\baselineskip}
+\subsection{3-Matrix Running Sum.cpp}
+\lstinputlisting{temp_build/sec13_file247.txt}
+\needspace{15\baselineskip}
+\subsection{4-Matrix Fast.cpp}
+\lstinputlisting{temp_build/sec13_file248.txt}
+\needspace{15\baselineskip}
+\subsection{5-Gaussian Elimination.cpp}
+\lstinputlisting{temp_build/sec13_file249.txt}
+\needspace{15\baselineskip}
+\subsection{6-Gaussian Elimination under mod 2.cpp}
+\lstinputlisting{temp_build/sec13_file250.txt}
+\needspace{15\baselineskip}
+\subsection{7-Gaussian Elimination under mod.cpp}
+\lstinputlisting{temp_build/sec13_file251.txt}
+\needspace{15\baselineskip}
+\subsection{8-lagrange\_interpolation.cpp}
+\lstinputlisting{temp_build/sec13_file252.txt}
+\needspace{15\baselineskip}
+\subsection{9-FFT.cpp}
+\lstinputlisting{temp_build/sec13_file253.txt}
+\end{document}
